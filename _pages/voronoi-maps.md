@@ -6,9 +6,13 @@ layout: portfolio-post
 permalink: /portfolio/data-visualization/voronoi-maps/
 hide: true
 github: https://github.com/ojeda-e/OpenDataCalgary/
+year: 2019
+card_title: "Voronoi Maps"
+cover: assets/images/covers/voronoi-maps.jpg
+description: "Voronoi diagrams that find the closest public library for any location in the City of Calgary, using open data."
 ---
 
-### Technologies
+### Tools and methods
 - SciPy / Pandas / Smopy / Jupyter
 - Matplotlib / Polycollection
 - API data access 
