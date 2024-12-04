@@ -1,0 +1,227 @@
+{
+  "label": "Time to answer one request, in seconds",
+  "ticks": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+  ],
+  "reference": {
+    "value": 60,
+    "label": "Timeout: 60 seconds"
+  },
+  "legend": [
+    {
+      "label": "CPU only",
+      "color": "grey"
+    },
+    {
+      "label": "With a GPU",
+      "color": "sage"
+    }
+  ],
+  "views": [
+    {
+      "label": "Small classifier",
+      "rows": [
+        {
+          "label": "200 molecules",
+          "bars": [
+            {
+              "value": 15,
+              "text": "15 s",
+              "color": "grey"
+            },
+            {
+              "value": 7,
+              "text": "7 s",
+              "color": "sage"
+            }
+          ]
+        },
+        {
+          "label": "400 molecules",
+          "bars": [
+            {
+              "value": 25,
+              "text": "25 s",
+              "color": "grey"
+            },
+            {
+              "value": 7,
+              "text": "7 s",
+              "color": "sage"
+            }
+          ]
+        },
+        {
+          "label": "600 molecules",
+          "bars": [
+            {
+              "value": 36,
+              "text": "36 s",
+              "color": "grey"
+            },
+            {
+              "value": 8,
+              "text": "8 s",
+              "color": "sage"
+            }
+          ]
+        },
+        {
+          "label": "800 molecules",
+          "bars": [
+            {
+              "value": 45,
+              "text": "45 s",
+              "color": "grey"
+            },
+            {
+              "value": 8,
+              "text": "8 s",
+              "color": "sage"
+            }
+          ]
+        },
+        {
+          "label": "1,000 molecules",
+          "bars": [
+            {
+              "value": 55,
+              "text": "55 s",
+              "color": "grey"
+            },
+            {
+              "value": 9,
+              "text": "9 s",
+              "color": "sage"
+            }
+          ]
+        },
+        {
+          "label": "1,200 molecules",
+          "bars": [
+            {
+              "value": 55,
+              "text": "55 s",
+              "color": "grey"
+            },
+            {
+              "value": 9,
+              "text": "9 s",
+              "color": "sage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Larger model",
+      "rows": [
+        {
+          "label": "10 molecules",
+          "bars": [
+            {
+              "value": 11,
+              "text": "11 s",
+              "color": "grey"
+            },
+            {
+              "value": 10,
+              "text": "10 s",
+              "color": "sage"
+            }
+          ]
+        },
+        {
+          "label": "20 molecules",
+          "bars": [
+            {
+              "value": 13,
+              "text": "13 s",
+              "color": "grey"
+            },
+            {
+              "value": 13,
+              "text": "13 s",
+              "color": "sage"
+            }
+          ]
+        },
+        {
+          "label": "30 molecules",
+          "bars": [
+            {
+              "value": 17,
+              "text": "17 s",
+              "color": "grey"
+            },
+            {
+              "value": 16,
+              "text": "16 s",
+              "color": "sage"
+            }
+          ]
+        },
+        {
+          "label": "40 molecules",
+          "bars": [
+            {
+              "value": 20,
+              "text": "20 s",
+              "color": "grey"
+            },
+            {
+              "value": 19,
+              "text": "19 s",
+              "color": "sage"
+            }
+          ]
+        },
+        {
+          "label": "50 molecules",
+          "bars": [
+            {
+              "value": 24,
+              "text": "24 s",
+              "color": "grey"
+            },
+            {
+              "value": 21,
+              "text": "21 s",
+              "color": "sage"
+            }
+          ]
+        },
+        {
+          "label": "60 molecules",
+          "bars": [
+            {
+              "value": 27,
+              "text": "27 s",
+              "color": "grey"
+            },
+            {
+              "value": 24,
+              "text": "24 s",
+              "color": "sage"
+            }
+          ]
+        },
+        {
+          "label": "More than 60",
+          "bars": [
+            {
+              "value": 0,
+              "text": "Fails, response over 30 MB",
+              "color": "none"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

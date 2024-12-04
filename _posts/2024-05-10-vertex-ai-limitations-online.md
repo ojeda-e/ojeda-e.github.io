@@ -1,40 +1,68 @@
 ---
-title: "Limitations and Challenges in Vertex AI for Industrial-Scale - Online Predictions"
+title: "Vertex AI at Industrial Scale: Online Predictions"
 categories:
     - Blog
 tags:
     - ML/AI
+    - Recursion
 layout: post
 permalink: /blog/vertex-ai-limitations-online/
 ---
 
-_This post details the main blockers I ran into while serving ML models, what they mean and its possible workarounds._
+What I learned about timeouts, response sizes and GPUs while serving two very different models.
 
-Vertex AI is a platform provided by Google Cloud. It offers managed services for training and deploying ML models. In my case, I initially used it for model serving at Recursion. I discovered that once I moved beyond demos and implemented for real-world use cases, I hit some very real (and painful) limitations.
+---
 
-While enabling endpoints  in Vertex AI for production to serve our chemistry property prediction models, I ran into a series of limitations, both technical and process-related, that I consider are worth documenting. This post details the main blockers I ran into while serving ML models, what they mean and its possible workarounds. If you’re considering Vertex AI for production workloads, hopefully this gives you some useful perspective.
+This post is part of [a series on Vertex AI](/blog/vertex-ai/), the managed platform of Google Cloud to train and deploy ML models. At Recursion, I evaluated it to serve models that predict the chemical properties of a molecule. Here I focus on online predictions, where a model is deployed to an endpoint and answers each request right away.
 
-In this first post of a Vertex AI series, I am going to focus on the limitations I experience working with Vertex AI while serving models for online predictions. I also have a post that describes the limitations for batch predictions, as well as the Model Registry.
+Before going into the details, let me introduce the models. As input, they take a list of SMILES, which is a way to write a molecule as a line of text. I tested two of them. The first one is a small classifier built on [MolE](https://www.nature.com/articles/s41467-024-53751-y), a transformer-based model for molecular graphs. It predicts a value for every gene, but in these benchmarks it returns only the gene we need, which is very little data for each molecule. The second one is a larger model that returns much more. This difference turned out to be the key to understand the results.
 
-Before diving into the specific limitations, I’ll quickly outline the kind of models I was working with. Nothing particularly exotic: these were transformer-based models for molecular graphs, fine-tuned with proprietary Recursion data to predict chemistry-related properties. The full details are in the published paper is [here](https://www.nature.com/articles/s41467-024-53751-y).
+## The first limit: 60 seconds per request
 
-
-### Limitation 1: Request timeout
-
-Since our fine-tuned models take SMILES as input and outputs a probability, when serving the model, we provide input instances as a list of SMILES, each represented as a string. 
-
-While serving our model on Vertex AI endpoints, we found a timeout when sending 1,000 samples. We identified the default 60-second request timeout is insufficient for running predictions at scale. For context, the models could only process ~600 SMILES per request—well below the 1M SMILES per cycle we expect. Keep in mind, in an industriliazed workflow in Drug Discovery, we should screen about 10M of compounds on a bi-weekly basis.  
-
-Example error:
+To find the limits of the endpoint, I sent requests of different sizes. With 1,000 molecules in a single request to a model based on MolE, I got this error:
 
 ```bash
-503 Took too long to respond when processing endpoint <endpointID>, deployed model id: <modelID>
+503 Took too long to respond when processing endpoint_id: <endpointID>, deployed_model_id: <modelID>
 ```
-<br>
-**What this means:** Vertex AI’s default settings aren’t well-suited for large-scale, high-throughput inference out of the box. If your model takes longer than 60 seconds per request, you’re going to hit a wall unless you adapt your approach.
 
+The reason is that Vertex AI closes an online request after 60 seconds. In those first tests, about 600 molecules was a safe number, and I wrote in my notes that the timeout was too short for our scale. However, 60 seconds is already a long time for an online request. An endpoint is designed to answer while someone, or another service, is waiting. If a request takes a full minute, it is worth looking at the model first.
 
-#### Workaround
+That's what I did with the classifier. At first, it returned the predictions for all genes, and large requests didn't fit in the 60 seconds. Since we only needed one gene at a time, I built a FastAPI app that filters the results before sending them. The model still calculates every gene, but there is much less data to prepare and send.
 
-To work around this limitation, we explored a few options. The most immediate fix is to split the input into smaller batches that stay under the 60-second inference limit. Alternatively, if real-time responses aren’t critical, using Vertex AI’s batch prediction pipelines can be a better fit for large-scale inference. For longer requests, it’s also possible to reach out to Google Cloud support and request a timeout increase. Lastly, there’s always the route of optimizing the model itself—tweaking inference performance at the software level to squeeze more throughput out of each request.
+With the filter in place, I measured the time of each request with and without a GPU, and these are the results for both models:
 
+{% evidence data="vertex-online" %}Average time of each request, measured from my laptop, with the fastest GPU for each model. The values are read from the charts in my report and rounded to the second.{% endevidence %}
+
+On a machine with only CPUs, the classifier needed almost a minute for 1,000 molecules, right at the edge of the limit, and more than 1,200 didn't fit in 60 seconds. With a GPU, it was about five times faster, and even 1,200 molecules took less than 10 seconds. The timeout was no longer a problem, and we didn't have to change anything in the platform.
+
+## The second limit: the size of the response
+
+The larger model was a different story. Here, 60 molecules took less than 30 seconds, but larger requests failed with a different error:
+
+```bash
+400 Response size too large. Received at least 31500352 bytes; max is 31457280.
+```
+
+This time, the limit was the amount of data. The maximum was about 30 MB per response, and 60 molecules were enough to fill it, which means around half a megabyte for each molecule. The classifier never reached this limit because its answers are much smaller.
+
+A faster machine can't fix this one. Depending on the GPU, the larger model was only between 2% and 14% faster, and the response has the same size no matter how fast it is calculated. Part of the time is probably spent on preparing and sending all that data, and a GPU doesn't help with that. A longer timeout wouldn't help either.
+
+## Do bigger machines help?
+
+I also compared machines with 4, 8, 16 and 32 virtual CPUs. The best one was only about 5% faster than the smallest one, which is not a significant difference. More CPUs don't help if the model can't use them, and that depends on the model and its code, not on Vertex AI.
+
+GPUs were worth testing for each model, because the gain went from almost nothing to five times faster. If you plan to use them, check the quota of your project first. Each type of GPU has a limit per region, and I found ours when a deployment failed in the middle of the benchmarks.
+
+## What can we do about it?
+
+The right option depends on the limit you find:
+
+- _If the request takes too long, make the model faster first._ Try a GPU, and look for improvements in the code. In 2024, it was also possible to ask Google Cloud support for a longer timeout.
+- _If the response is too large, return less data._ Check first if you need everything the model returns. That's what the filter by gene did for the classifier. If you do need everything, split the input: smaller requests stay below the limit, and several can run at the same time.
+- _If you have millions of molecules, use a batch job._ Nobody is waiting for an immediate answer, and an endpoint is not the right tool. I describe this option in the [next post](/blog/vertex-ai-limitations-batch/).
+
+## Take home message
+
+Both limits make sense for a service designed for quick answers, and neither of them was a problem for small requests. What I'd recommend is to test each model with requests of different sizes before choosing how to serve it. In our case, two models on the same platform needed two different solutions.
+
+These benchmarks are from early 2024, with our models and 3 to 10 repetitions for each measurement. Your numbers will be different, but the two limits are easy to check.

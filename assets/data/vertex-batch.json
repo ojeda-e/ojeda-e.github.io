@@ -1,0 +1,113 @@
+{
+  "label": "Average run time of a batch job, in minutes",
+  "ticks": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25
+  ],
+  "legend": [
+    {
+      "label": "Small classifier",
+      "color": "sage"
+    },
+    {
+      "label": "Larger model",
+      "color": "plum"
+    }
+  ],
+  "views": [
+    {
+      "label": "Run time by machine",
+      "rows": [
+        {
+          "label": "4 virtual CPUs",
+          "bars": [
+            {
+              "value": 19.0,
+              "text": "19",
+              "color": "sage",
+              "error": 0.7
+            },
+            {
+              "value": 21.0,
+              "text": "21",
+              "color": "plum",
+              "error": 0.2
+            }
+          ]
+        },
+        {
+          "label": "8 virtual CPUs",
+          "bars": [
+            {
+              "value": 15.7,
+              "text": "16",
+              "color": "sage",
+              "error": 0.7
+            },
+            {
+              "value": 18.1,
+              "text": "18",
+              "color": "plum",
+              "error": 2.1
+            }
+          ]
+        },
+        {
+          "label": "16 virtual CPUs",
+          "bars": [
+            {
+              "value": 16.9,
+              "text": "17",
+              "color": "sage",
+              "error": 2.4
+            },
+            {
+              "value": 17.8,
+              "text": "18",
+              "color": "plum",
+              "error": 1.3
+            }
+          ]
+        },
+        {
+          "label": "32 virtual CPUs",
+          "bars": [
+            {
+              "value": 16.9,
+              "text": "17",
+              "color": "sage",
+              "error": 1.2
+            },
+            {
+              "value": 19.1,
+              "text": "19",
+              "color": "plum",
+              "error": 1.7
+            }
+          ]
+        },
+        {
+          "label": "64 virtual CPUs",
+          "bars": [
+            {
+              "value": 17.0,
+              "text": "17",
+              "color": "sage",
+              "error": 2.3
+            },
+            {
+              "value": 17.3,
+              "text": "17",
+              "color": "plum",
+              "error": 0.9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
