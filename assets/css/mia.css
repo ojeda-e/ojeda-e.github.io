@@ -559,6 +559,12 @@ details pre code .syntax-operator {
     padding-right: 0em;
 }
 
+/* Keep blog list CTA centered under each excerpt */
+#main.blog-post p.read-more {
+    text-align: center;
+    margin-top: 0.6em;
+}
+
 /* Contact links section */
 #contact a {
   white-space: nowrap;

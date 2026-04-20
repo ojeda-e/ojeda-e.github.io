@@ -6,7 +6,12 @@
 <!-- Nav -->
 <nav id="nav">
   <ul>
-    {%- assign _pages = site.html_pages | where_exp: "page", "page.hide != true" -%}
+    {%- comment -%}
+      Show only curated top-level pages: visible (hide != true) and with order in front matter.
+      Prevents utility docs from appearing in nav. Use two where_exp (Jekyll 3 Liquid has no "and").
+    {%- endcomment -%}
+    {%- assign _visible_pages = site.html_pages | where_exp: "page", "page.hide != true" -%}
+    {%- assign _pages = _visible_pages | where_exp: "page", "page.order != nil" -%}
     {%- unless _pages == null -%}
       {%- assign _pages = _pages | sort: 'order' -%}
       {%- for _page in _pages -%}
