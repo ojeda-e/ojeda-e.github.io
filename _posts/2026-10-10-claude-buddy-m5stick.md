@@ -17,7 +17,7 @@ The pet reacts to what Claude is doing. It sleeps when nothing is happening and 
 
 The project was made for the [M5StickC Plus](https://docs.m5stack.com/en/core/m5stickc_plus), a tiny computer with a screen, two buttons and a battery. I had a [classic M5StickC](https://docs.m5stack.com/en/core/m5stickc) collecting dust in one of my drawers. It also has a screen, two buttons and a battery, and that made me wonder: could the buddy run there too?<sidenote role="note" style="--note-top: 50%">The classic M5StickC is older and has a smaller screen than the Plus.</sidenote>
 
-<figure><img src="/assets/images/claude-buddy/device.jpg" alt="Orange M5StickC standing on a table. Its screen shows a sleeping ASCII pet with its mood, fed and energy levels." width="1084" height="929"><figcaption>The original M5StickC running the port, with the pet asleep because Claude is not connected.</figcaption></figure>
+<figure><img src="/assets/images/claude-buddy/device.jpg" alt="Orange M5StickC standing on a table. Its screen shows a sleeping ASCII pet with its mood, fed and energy levels." width="1084" height="929"><figcaption>The classic M5StickC running the port, with the pet asleep because Claude is not connected.</figcaption></figure>
 
 ## Almost the same device
 
@@ -118,7 +118,7 @@ With five lines of text, you only have a few characters to show the whole person
 
 ## Try it
 
-If you have an original M5StickC in a drawer, this is a good excuse to take it out. You need a USB-C cable and [PlatformIO](https://platformio.org/), the tool that builds the code and sends it to the stick:
+If you have a classic M5StickC in a drawer, this is a good excuse to take it out. You need a USB-C cable and [PlatformIO](https://platformio.org/), the tool that builds the code and sends it to the stick:
 
 ```bash
 git clone https://github.com/ojeda-e/claude-desktop-buddy-classic.git
