@@ -1,0 +1,33 @@
+{
+  "ticks": [0, 500, 1000],
+  "label": "Latency (ms)",
+  "reference": { "value": 1000, "label": "target" },
+  "legend": [{ "label": "Original build", "color": "grey" }, { "label": "Optimized build", "color": "sage" }, { "label": "A100 GPU", "color": "ochre" }],
+  "views": [
+    {
+      "label": "Slow request",
+      "rows": [
+        { "label": "C4", "bars": [{ "value": 1059, "text": "1,059 ms", "color": "grey" }, { "value": 813, "text": "813 ms", "color": "sage" }] },
+        { "label": "C3", "bars": [{ "value": 1130, "text": "1,130 ms", "color": "grey" }, { "value": 889, "text": "889 ms", "color": "sage" }] },
+        { "label": "A100", "bars": [{ "value": 255, "text": "255 ms", "color": "ochre" }] }
+      ]
+    },
+    {
+      "label": "Typical request",
+      "rows": [
+        { "label": "C4", "bars": [{ "value": 660, "text": "~660 ms", "color": "grey" }, { "value": 540, "text": "~540 ms", "color": "sage" }] },
+        { "label": "C3", "bars": [{ "value": 700, "text": "~700 ms", "color": "grey" }, { "value": 560, "text": "~560 ms", "color": "sage" }] },
+        { "label": "A100", "bars": [{ "value": 162, "text": "162 ms", "color": "ochre" }] }
+      ]
+    }
+  ],
+  "cost": {
+    "label": "Cost per month (USD)",
+    "ticks": [0, 5000],
+    "bars": {
+      "C4": { "value": 996, "text": "$996", "color": "blue" },
+      "C3": { "value": 1793, "text": "~$1,800", "color": "blue" },
+      "A100": { "value": 4754, "text": "$4,754", "color": "ochre" }
+    }
+  }
+}

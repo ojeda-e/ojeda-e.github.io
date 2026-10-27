@@ -1,0 +1,24 @@
+{
+  "label": "Changed decisions (out of 231)",
+  "ticks": [0, 2, 4, 6, 8, 10],
+  "views": [
+    {
+      "label": "On C4",
+      "rows": [
+        {"label": "Same question twice", "bars": [{"value": 0, "text": "0", "color": "grey"}]},
+        {"label": "Four requests at a time", "bars": [{"value": 2, "text": "2", "color": "grey"}]},
+        {"label": "Optimized build", "bars": [{"value": 2, "text": "2", "color": "sage"}]},
+        {"label": "C4 instead of C3", "bars": [{"value": 10, "text": "10", "color": "plum"}]}
+      ]
+    },
+    {
+      "label": "On C3",
+      "rows": [
+        {"label": "Same question twice", "bars": [{"value": 0, "text": "0", "color": "grey"}]},
+        {"label": "Four requests at a time", "bars": [{"value": 3, "text": "3", "color": "grey"}]},
+        {"label": "Optimized build", "bars": [{"value": 4, "text": "4", "color": "sage"}]},
+        {"label": "C4 instead of C3", "bars": [{"value": 10, "text": "10", "color": "plum"}]}
+      ]
+    }
+  ]
+}

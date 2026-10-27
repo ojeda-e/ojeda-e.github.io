@@ -1,0 +1,6 @@
+{
+  "machines": [
+    { "label": "C4", "alwaysRight": 194, "becameWrong": 2, "becameRight": 0, "alwaysWrong": 35 },
+    { "label": "C3", "alwaysRight": 193, "becameWrong": 1, "becameRight": 3, "alwaysWrong": 34 }
+  ]
+}
