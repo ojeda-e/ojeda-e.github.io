@@ -4,6 +4,7 @@ year: 2026
 categories:
   - Portfolio
 layout: portfolio-post
+permalink: /portfolio/cpu-decision-model/
 portfolio_order: 2
 card_title: "Decision Models on CPU"
 blog-post: /blog/decision-model-on-cpu/

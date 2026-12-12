@@ -3,6 +3,7 @@ title: Claude Desktop Buddy on the Classic M5StickC
 categories:
   - Portfolio
 layout: portfolio-post
+permalink: /portfolio/claude-desktop-buddy/
 year: 2026
 portfolio_order: 1
 card_title: "Claude Buddy on an M5StickC"

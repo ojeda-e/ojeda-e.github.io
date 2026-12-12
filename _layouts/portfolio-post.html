@@ -11,7 +11,7 @@ layout: default
 <!-- Main -->
 <div id="main" class="post portfolio-post">
 	<!-- Post -->
-	<article class="shade-five">
+	<article class="shade-five" style="color-scheme: dark">
 	  <div class="container">
 			<header>
 				<h2>{{- page.title -}}</h2>
@@ -21,7 +21,9 @@ layout: default
 					{% if page.project-link %} <a href="{{- page.project-link -}}"> <span class="icon fa-link"></span> &nbsp; Project Link</a> {% endif %}
 					{% if page.public-announcement %} <a href="{{- page.public-announcement -}}"> <span class="icon fa-briefcase"></span> &nbsp; Public Announcement</a> {% endif %}
 					<br>
-					{% if page.blog-post %} <a href="{{- page.blog-post -}}"> <span class="icon fa-pencil-alt"></span> &nbsp; Blog Post</a> {% endif %}
+					{% assign published_post = site.posts | where: "url", page.blog-post | first %}
+					{% if page.blog-post and published_post %} <a href="{{- page.blog-post -}}"> <span class="icon fa-pencil-alt"></span> &nbsp; Blog Post</a> {% endif %}
+					{% if page.huggingface-post %} <a href="{{- page.huggingface-post -}}"> <span class="icon fa-pencil-alt"></span> &nbsp; Hugging Face Blog Post</a> {% endif %}
 					<br>
 					{% if page.github %} <a href="{{- page.github -}}"> <span class="icon-b fa-github"></span> &nbsp; GitHub</a> {% endif %}
 				</div>
