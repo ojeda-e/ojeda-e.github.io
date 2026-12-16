@@ -9,10 +9,11 @@ portfolio_order: 3
 card_title: "Speech-to-Text at NeurIPS"
 cover: assets/images/covers/speech-to-text-neurips.jpg
 huggingface-post: https://huggingface.co/blog/LeagueLabs/stress-testing-cohere-transcribe-2-neurips
-description: "Eight open speech recognition models and two everyday apps, compared on one noisy conference recording from NeurIPS 2026."
+linkedin-post: https://www.linkedin.com/posts/estefania-ojeda_stress-testing-cohere-transcribe-2-in-the-activity-7536889766412197888-3HZ9
+description: "Testing Cohere Transcribe 2 and nine other speech-to-text systems on a demo recorded in a noisy expo hall."
 ---
 
-In December 2026, I was in Sydney for NeurIPS to present our accepted paper [Blocking Silent Safety Regressions in Prompt Optimization for Health AI](https://arxiv.org/abs/2612.27693) at the GenAI4Health workshop. I record talks at conferences to keep my notes in order, and luckily for me, Cohere gave an early announcement of [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), an open speech recognition model, on Expo Day. After the release, I thought a recording from the Expo Hall was a good way to test it, because the hall was loud and the talks were full of technical words.
+In December 2026, I was in [Sydney for NeurIPS](https://www.linkedin.com/posts/estefania-ojeda_neurips2026-genai4health-aisafety-activity-7535675489722454016-JdrL) to present our paper [Blocking Silent Safety Regressions in Prompt Optimization for Health AI](https://arxiv.org/abs/2612.27693) at the GenAI4Health workshop. I record talks at conferences to keep my notes in order, and luckily for me, Cohere gave an early announcement of [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), an open speech recognition model, on Expo Day. After the release, I thought a recording from the Expo Hall was a good way to test it, because the hall was loud and the talks were full of technical words.
 
 I had a 22.5-minute demo recorded on my phone, and one question to answer: compared to the model card, how good was Cohere Transcribe 2 in a real use case?
 
@@ -38,5 +39,3 @@ Cohere Transcribe 2:
 - Made the fewest mistakes, with a word error rate of 11.5%. Whisper large-v3 followed at 14.9%, too close to call a clear winner between the two.
 - Got most of the technical jargon right: 53 of 61 terms, the most of any system!
 - Didn't invent any sentences in the segments I corrected. On the noisy closing line, two other models wrote a fluent sentence that was never said.
-
-This is one speaker, one recording and one person checking the transcript (me). It is a story about one talk, not a benchmark.
