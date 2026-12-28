@@ -1,0 +1,56 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GRACKLE_REPOSITORY: https://github.com/mmastrac/grackle
+  GRACKLE_REVISION: b56ebf8f209cd8a674c1e6a89f0f4185f526d40a
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: grackle-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/grackle
+            _cache/models
+          key: grackle-${{ runner.os }}-${{ env.GRACKLE_REVISION }}
+      - if: steps.grackle-cache.outputs.cache-hit != 'true'
+        run: cargo install --locked --git "$GRACKLE_REPOSITORY" --rev "$GRACKLE_REVISION" grackle
+      - run: grackle theme check le-miroir
+      - run: grackle build --out _site-grackle
+      - if: github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site-grackle
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
