@@ -7,6 +7,7 @@ const LINE_HEIGHT = 24;
 const BAR_HEIGHT = 22;
 const BAR_GAP = 4;
 const ROW_GAP = 8;
+const ERROR_CAP = 5;
 const AXIS_HEIGHT = 54;
 const FULL_PANEL = { left: 220, right: 560 };
 const LEFT_PANEL = { left: 60, right: 302 };
@@ -25,10 +26,18 @@ function describeRow({ label, bars }, legend, cost) {
   return `${label}: ${[...values, ...price].join(", ")}`;
 }
 
-function drawBar({ value, text: shown, color }, y, height, scale) {
+function drawError(value, error, middle, scale) {
+  const [low, high] = [scale(value - error), scale(value + error)];
+  const cap = (x) => `M${x} ${middle - ERROR_CAP}V${middle + ERROR_CAP}`;
+  return svgElement("path", { d: `M${low} ${middle}H${high}${cap(low)}${cap(high)}`, stroke: "var(--fg)", "stroke-width": 1.5 });
+}
+
+function drawBar({ value, text: shown, color, error = 0 }, y, height, scale) {
+  const middle = y + height / 2;
   return [
     svgElement("rect", { class: `data-${color}`, x: scale(0), y, width: scale(value) - scale(0), height }),
-    text(shown, { class: "lab-value", x: scale(value) + 8, y: y + height / 2 + 6 }),
+    ...(error ? [drawError(value, error, middle, scale)] : []),
+    text(shown, { class: "lab-value", x: scale(value + error) + 8, y: middle + 6 }),
   ];
 }
 
@@ -78,14 +87,14 @@ async function mount(figure) {
   };
 
   figure.prepend(
-    controls([
+    ...(views.length > 1 ? [controls([
       choice({
         label: "What to show",
         options: views.map((view) => ({ label: view.label, value: view })),
         value: views[0],
         onChange: render,
       }),
-    ]),
+    ])] : []),
     ...(legend.length ? [legendKey(legend)] : []),
     chart,
   );

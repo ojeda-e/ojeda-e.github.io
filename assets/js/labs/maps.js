@@ -9,7 +9,7 @@ const CLIPPED_MEAN = { ...VIEWS.mean, isClipped: true };
 
 function strongestCurvature(range) {
   const { unit, digits, factor } = notationFor(CLIPPED_MEAN, range);
-  return statistic(`Strongest curvature (${unit})`, (grid) => (factor * Math.max(...grid.flat().map(Math.abs))).toFixed(digits));
+  return statistic(`Strongest curvature (${unit})`, (grid) => (factor * Math.max(...grid.flat().map(Math.abs))).toFixed(digits), "strongest-curvature");
 }
 
 async function mount(figure) {

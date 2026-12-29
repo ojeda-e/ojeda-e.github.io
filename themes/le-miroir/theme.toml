@@ -1,0 +1,11 @@
+extends = "marginalia"
+
+[fonts.plex-sans]
+source = "google:IBM Plex Sans"
+weights = "400..700"
+styles = ["normal", "italic"]
+
+[fonts.plex-mono]
+source = "google:IBM Plex Mono"
+weights = [400, 700]
+styles = ["normal", "italic"]

@@ -1,0 +1,349 @@
+[site]
+url = "https://ojeda-e.com"
+title = "Le Miroir"
+author = "Estefania Barreto-Ojeda"
+theme = "le-miroir"
+
+[schema]
+layout = { type = "string" }
+categories = { type = "list" }
+icon = { type = "string" }
+hide = { type = "bool" }
+category = { type = "string" }
+categorie = { type = "string" }
+year = { type = "int" }
+portfolio_order = { type = "int" }
+card_title = { type = "string" }
+blog-post = { type = "string" }
+github = { type = "string" }
+huggingface-post = { type = "string" }
+linkedin-post = { type = "string" }
+project-description = { type = "string" }
+project-link = { type = "string" }
+public-announcement = { type = "string" }
+subtitle = { type = "string" }
+youtube = { type = "string" }
+
+[files]
+exclude = [
+  "**/node_modules",
+  "**/vendor",
+  "_cache/**",
+  "@.gitignore",
+  "*.py",
+  "*.code-workspace",
+  "AGENTS.md",
+  "**/*.fr.md",
+  "LICENSE.md",
+  "CNAME",
+  "assets/**/*.pdf",
+]
+
+[links]
+policy = "loose"
+
+[axes.locale]
+values = ["en", "es"]
+field = "locale"
+
+[i18n.names]
+en = "En"
+es = "Es"
+
+[i18n.strings]
+home = { en = "Home", es = "Inicio" }
+blog = { en = "Blog", es = "Blog" }
+related = { en = "Related", es = "Relacionados" }
+later = { en = "Later post", es = "Entrada posterior" }
+earlier = { en = "Earlier post", es = "Entrada anterior" }
+
+[widgets.math]
+template = '<span class="math">\\[{body}\\]</span>'
+head = '''
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<script defer src="/assets/js/math.js"></script>
+'''
+
+[widgets.quotes]
+template = '<figure class="quotes"><blockquote>{body}</blockquote><figcaption>Marcus Aurelius, <cite>Meditations <span class="quote-source">{source}</span></cite></figcaption></figure>'
+head = '<script defer src="/assets/js/quotes.js"></script>'
+
+[widgets.callout]
+template = '''
+<div class="callout">
+
+{body}
+
+</div>
+'''
+
+[widgets.sampling_lab]
+template = '<figure class="lab" data-lab="sampling"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/sampling.js"></script>'
+
+[widgets.selection_lab]
+template = '<figure class="lab" data-lab="selection" data-source="{data}"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/selection.js"></script>'
+
+[widgets.surface_lab]
+template = '<figure class="lab" data-lab="surface"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/surface.js"></script>'
+
+[widgets.padding_lab]
+template = '<figure class="lab" data-lab="padding"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/padding.js"></script>'
+
+[widgets.filter_lab]
+template = '<figure class="lab" data-lab="filter"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/filter.js"></script>'
+
+[widgets.evidence]
+template = '<figure class="lab" data-lab="evidence" data-source="{data}"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/evidence.js"></script>'
+
+[widgets.answers]
+template = '<figure class="lab" data-lab="answers" data-source="{data}"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/answers.js"></script>'
+
+[widgets.curvature_maps]
+template = '<figure class="lab" data-lab="maps" data-source="{data}"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/maps.js"></script>'
+
+[widgets.buddy_lab]
+template = '<figure class="lab" data-lab="buddy" data-source="{data}"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/buddy.js"></script>'
+
+[widgets.rounding_lab]
+template = '<figure class="lab" data-lab="rounding"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/rounding.js"></script>'
+
+[widgets.amdahl_lab]
+template = '<figure class="lab" data-lab="amdahl"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/amdahl.js"></script>'
+
+[widgets.imbalance_lab]
+template = '<figure class="lab" data-lab="imbalance"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/imbalance.js"></script>'
+
+[widgets.confusion_lab]
+template = '<figure class="lab" data-lab="confusion"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/confusion.js"></script>'
+
+[widgets.benchmark_lab]
+template = '<figure class="lab" data-lab="benchmark"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/benchmark.js"></script>'
+
+[widgets.aggregation_lab]
+template = '<figure class="lab" data-lab="aggregation"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/aggregation.js"></script>'
+
+[widgets.tokenizer_lab]
+template = '<figure class="lab" data-lab="tokenizer"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/tokenizer.js"></script>'
+
+[widgets.wheels_lab]
+template = '<figure class="lab" data-lab="wheels"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/wheels.js"></script>'
+
+[widgets.visibility_lab]
+template = '<figure class="lab" data-lab="visibility"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/visibility.js"></script>'
+
+[widgets.attention_lab]
+template = '<figure class="lab" data-lab="attention"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/attention.js"></script>'
+
+[widgets.softmax_lab]
+template = '<figure class="lab" data-lab="softmax"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/softmax.js"></script>'
+
+[widgets.position_lab]
+template = '<figure class="lab" data-lab="position"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/position.js"></script>'
+
+[widgets.gradient_lab]
+template = '<figure class="lab" data-lab="gradient"><figcaption>{body}</figcaption></figure>'
+head = '<script type="module" src="/assets/js/labs/gradient.js"></script>'
+
+[[collections]]
+name = "blog_posts"
+source = "_blog_posts"
+order_by = "-date"
+file = ["{date.year}-{date.month}-{date.day}-{slug}.{axis:locale}", "{date.year}-{date.month}-{date.day}-{slug}"]
+
+  [[collections.rules]]
+  match = { draft = true }
+  unless = ["dev"]
+  publish = false
+
+  [[collections.rules]]
+  match = "**/*.{md,markdown}"
+  route = ["/{axis:locale}/blog/{year}/{month:02}/{day:02}/{slug}.html", "/blog/{year}/{month:02}/{day:02}/{slug}.html"]
+  defaults = { shell = "html", toc = true, theme = "le-miroir-post" }
+
+  [collections.relations.earlier]
+  where = "candidate in prev"
+  limit = 1
+
+  [collections.relations.later]
+  where = "candidate in next"
+  limit = 1
+
+  [collections.relations.related]
+  where = "!(candidate in earlier) && !(candidate in later) && !(candidate in links_to)"
+  rank = "embedding_similarity(self, candidate)"
+  limit = 4
+
+  [collections.relations.linked_from]
+  from = "linked_from"
+  where = "!(candidate in ancestors)"
+
+[[collections]]
+name = "portfolio"
+source = "_portfolio_items"
+
+  [[collections.rules]]
+  match = "**/*.md"
+  route = "/portfolio/{stem}/"
+  defaults = { shell = "html", toc = true }
+
+[[collections]]
+name = "images"
+
+  [[collections.rules]]
+  match = "assets/images/**/*.{png,jpg,jpeg,gif,webp,svg}"
+  route = "/{path}"
+  defaults = { shell = "raw" }
+
+[[collections]]
+name = "pages"
+source = "."
+file = ["{stem}.{axis:locale}", "{stem}"]
+
+  [[collections.rules]]
+  match = "404.md"
+  route = "/404.html"
+  defaults = { shell = "html" }
+
+  [[collections.rules]]
+  match = "**/index.{html,md}"
+  route = ["/{axis:locale}/{dir}/", "/{dir}/"]
+  defaults = { shell = "html" }
+
+  [[collections.rules]]
+  match = "assets/{js,fonts,data}/**"
+  route = "/{path}"
+  defaults = { shell = "raw" }
+
+  [collections.relations.linked_from]
+  from = "linked_from"
+  where = "!(candidate in ancestors) && self.dir != 'portfolio'"
+
+[views.published]
+from = "blog_posts"
+
+[views.home]
+paths = ["/{axis:locale}/", "/"]
+from = "blog_posts"
+limit = 10
+layout = "card"
+default_content = "index.{md,html}"
+title = "@home"
+
+[views.latest_posts]
+from = "blog_posts"
+limit = 3
+layout = "headline"
+
+[views.projects]
+from = "portfolio"
+where = "card_title"
+order_by = "-portfolio_order"
+
+[views.portfolio_cards]
+from = "projects"
+limit = 2
+layout = "project"
+
+[views.portfolio_2026]
+from = "projects"
+where = "year == 2026"
+layout = "showcase"
+
+[views.portfolio_2025]
+from = "projects"
+where = "year == 2025"
+layout = "showcase"
+
+[views.portfolio_2024]
+from = "projects"
+where = "year == 2024"
+layout = "showcase"
+
+[views.portfolio_2023]
+from = "projects"
+where = "year == 2023"
+layout = "showcase"
+
+[views.portfolio_2022]
+from = "projects"
+where = "year == 2022"
+layout = "showcase"
+
+[views.portfolio_2021]
+from = "projects"
+where = "year == 2021"
+layout = "showcase"
+
+[views.portfolio_2020]
+from = "projects"
+where = "year == 2020"
+layout = "showcase"
+
+[views.portfolio_2019]
+from = "projects"
+where = "year == 2019"
+layout = "showcase"
+
+[views.blog_index]
+theme = "le-miroir"
+paths = ["/{axis:locale}/blog/", "/blog/"]
+from = "blog_posts"
+layout = "card"
+title = "@blog"
+
+  [views.blog_index.fields]
+  summary = "truncate_blocks(content, 1)"
+
+[records.tags."Data Science"]
+slug = "data-science"
+
+[records.tags."Data Visualization"]
+slug = "data-visualization"
+
+[records.tags."Looker Studio"]
+slug = "looker-studio"
+
+[records.tags."MD Simulations"]
+slug = "md-simulations"
+
+[views.tag_index]
+theme = "le-miroir"
+paths = ["/{axis:locale}/blog/tags/{key}/", "/blog/tags/{key}/"]
+from = "blog_posts"
+group_by = "tags"
+layout = "card"
+noindex = true
+title = "@tagged"
+crumb = "{key}"
+
+  [views.tag_index.fields]
+  summary = "truncate_blocks(content, 1)"
+
+[views.feed]
+paths = ["/{axis:locale}/atom.xml", "/atom.xml"]
+from = "blog_posts"
+limit = 20
+shell = "atom"

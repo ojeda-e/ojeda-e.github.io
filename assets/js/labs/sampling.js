@@ -32,9 +32,9 @@ function mount(figure) {
 
   figure.prepend(
     controls([
-      slider({ label: "Lipids", min: 100, max: 1000, step: 50, value: state.lipidCount, onChange: update("lipidCount") }),
+      slider({ label: "Lipids", min: 100, max: 1000, step: 50, value: state.lipidCount, anchor: "lipids", onChange: update("lipidCount") }),
       slider({ label: "Bins per side", min: 6, max: 20, value: state.bins, onChange: update("bins") }),
-      toggle({ label: "Embedded protein (circle)", value: state.hasProtein, onChange: update("hasProtein") }),
+      toggle({ label: "Embedded protein (circle)", value: state.hasProtein, anchor: "protein", onChange: update("hasProtein") }),
     ]),
     htmlElement("div", { className: "lab-panels" }, panels.map(({ node }) => node)),
     statistics.node,

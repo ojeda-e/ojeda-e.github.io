@@ -1,4 +1,4 @@
-import { htmlElement } from "./controls.js";
+import { anchored, htmlElement } from "./controls.js";
 import { countUndefined, undefinedLegend } from "./heatmap.js";
 import { withExponents } from "./notation.js";
 
@@ -7,7 +7,7 @@ function asPercentage(grid) {
   return `${Number(((100 * missing) / total).toFixed(1))}%`;
 }
 
-export const statistic = (label, format) => ({ heading: htmlElement("small", {}, withExponents(label)), format });
+export const statistic = (label, format, anchor) => ({ heading: anchored(htmlElement("small", {}, withExponents(label)), anchor), format });
 
 const undefinedStatistic = (label, format) => ({ heading: undefinedLegend(label), format });
 
@@ -15,7 +15,7 @@ export const undefinedShare = () => undefinedStatistic("Undefined bins (% of the
 
 export const undefinedCountAndShare = () => [
   undefinedStatistic("Undefined bins", (grid) => countUndefined(grid).missing),
-  statistic("% of the map", asPercentage),
+  statistic("% of the map", asPercentage, "map-share"),
 ];
 
 export function statisticsTable(columns, statistics) {

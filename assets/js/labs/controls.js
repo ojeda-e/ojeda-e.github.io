@@ -4,14 +4,21 @@ function htmlElement(name, properties = {}, children = []) {
   return node;
 }
 
-export function slider({ label, min, max, step = 1, value, format = String, onChange }) {
+export function anchored(node, anchor) {
+  if (anchor) {
+    node.dataset.noteAnchor = anchor;
+  }
+  return node;
+}
+
+export function slider({ label, min, max, step = 1, value, format = String, anchor, onChange }) {
   const output = htmlElement("output", { textContent: format(value) });
   const input = htmlElement("input", { type: "range", min, max, step, value });
   input.addEventListener("input", () => {
     output.textContent = format(input.valueAsNumber);
     onChange(input.valueAsNumber);
   });
-  return htmlElement("label", { className: "lab-slider" }, [htmlElement("span", { textContent: label }), input, output]);
+  return htmlElement("label", { className: "lab-slider" }, [anchored(htmlElement("span", { textContent: label }), anchor), input, output]);
 }
 
 export function choice({ label, options, value, onChange }) {
@@ -30,10 +37,10 @@ export function choice({ label, options, value, onChange }) {
   return group;
 }
 
-export function toggle({ label, value, onChange }) {
+export function toggle({ label, value, anchor, onChange }) {
   const input = htmlElement("input", { type: "checkbox", checked: value });
   input.addEventListener("change", () => onChange(input.checked));
-  return htmlElement("label", { className: "lab-toggle" }, [input, label]);
+  return anchored(htmlElement("label", { className: "lab-toggle" }, [input, label]), anchor);
 }
 
 export function action({ label, onClick }) {

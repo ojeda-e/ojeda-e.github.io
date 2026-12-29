@@ -1,0 +1,23 @@
+<article class="doc">
+	<nav class="crumbs" data-slot="crumbs" data-fragment="crumb" aria-label="Breadcrumbs"></nav>
+	<h1 class="doc-title" data-slot="title"></h1>
+	<p class="doc-subtitle" data-slot="subtitle"></p>
+	<div class="doc-hero"><img data-slot-src="hero" data-slot-width="width" data-slot-height="height" data-slot-alt="title"></div>
+	<nav class="doc-section" data-slot="section" data-fragment="outline_entry" aria-label="Section contents"></nav>
+	<nav class="doc-outline" data-slot="outline" data-fragment="outline_entry" aria-label="On this page"></nav>
+	<p class="doc-tags" data-slot="tags" data-fragment="tag"></p>
+	<p class="project-links">
+		<a data-slot-href="huggingface-post">Hugging Face post</a>
+		<a data-slot-href="blog-post">Blog post</a>
+		<a data-slot-href="project-description">Project description</a>
+		<a data-slot-href="linkedin-post">LinkedIn post</a>
+		<a data-slot-href="project-link">Project link</a>
+		<a data-slot-href="public-announcement">Public announcement</a>
+		<a data-slot-href="github">GitHub</a>
+		<a data-slot-href="youtube">YouTube</a>
+	</p>
+	<div data-slot="intro"></div>
+	<div class="doc-body" data-slot="content"></div>
+	<nav class="pagination" data-slot="pagination" data-fragment="pagination" aria-label="Pagination"></nav>
+	<nav class="relations" data-slot="relations" data-fragment="relation" aria-label="Related"></nav>
+</article>

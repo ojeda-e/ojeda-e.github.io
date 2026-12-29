@@ -1,0 +1,5 @@
+# Scheme pair offers control; rest are variants.
+[subthemes]
+dark = { scheme = "dark" }
+light = { scheme = "light" }
+wide = { }

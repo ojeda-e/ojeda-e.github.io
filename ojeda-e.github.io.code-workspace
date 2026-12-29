@@ -1,0 +1,18 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../code-samples"
+		}
+	],
+	"settings": {
+		"workbench.colorCustomizations": {
+			"terminal.ansiYellow": "#82bebd",
+			"activityBar.background": "#3A196D",
+			"titleBar.activeBackground": "#512399",
+			"titleBar.activeForeground": "#FBFAFE"
+		}
+	}
+}
