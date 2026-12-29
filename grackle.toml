@@ -38,6 +38,8 @@ exclude = [
   "AGENTS.md",
   "**/*.fr.md",
   "LICENSE.md",
+  "LICENSE-CODE.md",
+  "README.md",
   "CNAME",
   "assets/**/*.pdf",
 ]
