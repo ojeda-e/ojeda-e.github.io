@@ -64,7 +64,7 @@ The method is set with the parameter `surface_method`. The three options differ 
 <sidenote role="note" style="--note-top: 62.5%">
 New in v2.0.0.</sidenote><sidenote role="note" style="--note-top: 87.5%">New in v2.0.0, <br> default method.</sidenote></figure>
 
-### Binning method
+### `binning` method
 
 The binning method divides the simulation box into a grid. Each cell of the grid is a bin, and its height is the average height of the atoms of reference that fall inside it. The derivatives are then estimated with finite differences by comparing the heights of the neighbouring bins.
 
@@ -102,7 +102,7 @@ gaussian_curvature = curvature.results.average_gaussian
 
 </details>
 
-### Binning nearest method
+### `binning-nearest` method
 
 The binning nearest method also uses a grid, but it asks a different question. Instead of averaging the atoms inside each bin, it looks for the lipid that is closest to each grid point and takes its height. There is always a nearest lipid, and therefore there are no empty bins.
 
@@ -126,7 +126,7 @@ curvature = MembraneCurvature(
 
 </details>
 
-### Fourier method (default)
+### `fourier` method (default)
 
 Last but not least, we have the Fourier method, which doesn't assign heights bin by bin. Instead, it describes the whole membrane as a sum of sine and cosine functions, called Fourier modes, and finds the combination of waves that best fits the heights of all the atoms of reference at once. The waves repeat at the edges of the simulation box. Hence, the surface is consistent with periodic boundary conditions.
 
