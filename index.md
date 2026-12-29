@@ -21,7 +21,7 @@ subtitle: by Mia Ojeda
 
 [Check more projects](/portfolio/)
 
-## Publications
+## Latest Publications
 
 ### 2026
 
