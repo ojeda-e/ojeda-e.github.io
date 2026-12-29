@@ -732,6 +732,10 @@ pre {
 	}
 }
 
+summary {
+	cursor: pointer;
+}
+
 .copy-button {
 	position: absolute;
 	top: 0.4rem;

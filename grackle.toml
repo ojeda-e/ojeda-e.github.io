@@ -24,6 +24,12 @@ public-announcement = { type = "string" }
 subtitle = { type = "string" }
 youtube = { type = "string" }
 
+[schema.fields]
+reading_time = 'to_json((word_count(content) + 199 - (word_count(content) + 199) % 200) % 199) + " min read"'
+
+[html.head.link]
+preload = { href = '"/static/fonts/plex-sans-zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYbSB4Zh.woff2"', as = '"font"', type = '"font/woff2"', crossorigin = '"anonymous"' }
+
 [files]
 exclude = [
   "**/node_modules",
@@ -31,11 +37,11 @@ exclude = [
   "_cache/**",
   "@.gitignore",
   "*.py",
-  "*.code-workspace",
   "AGENTS.md",
   "**/*.fr.md",
   "LICENSE.md",
-  "CNAME",
+  "LICENSE-CODE.md",
+  "README.md",
   "assets/**/*.pdf",
 ]
 

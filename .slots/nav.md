@@ -3,8 +3,8 @@ Stories to share
 - [Home](/index.md)
 - [Blog](view:blog_index)
 - [Portfolio](/portfolio/index.md)
-- [Publications](/index.md#publications)
-- [About Me](/index.md#about-me)
+- [Publications](/portfolio/publications-and-others/)
+- [About Me](/about/index.md)
 
 Let's connect!
 
