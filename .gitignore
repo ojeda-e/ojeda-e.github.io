@@ -8,6 +8,9 @@
 *.sublime-project
 *.sublime-workspace
 
+# VS Code
+*.code-workspace
+
 # Ruby Gem
 *.gem
 .bundle
