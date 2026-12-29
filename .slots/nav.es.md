@@ -4,7 +4,7 @@ Historias para compartir
 - [Blog](view:blog_index)
 - [Portafolio](/portfolio/index.es.md)
 - [Publicaciones](/_portfolio_items/publications.md)
-- [Sobre mí](/index.es.md#sobre-mí)
+- [Sobre mí](/about/index.es.md)
 
 ¡Conectemos!
 
