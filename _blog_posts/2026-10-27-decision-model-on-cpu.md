@@ -80,7 +80,7 @@ To see what the optimization changes in practice, I compared two builds of vLLM:
 
 With one request at a time, the original build missed our 1-second target for the slowest prompt format on both machines. With the optimized build, every format meets it. The widget also shows what each machine costs, next to an A100:
 
-{% evidence data="vllm-speed" %}Latency of a slow request (p95 of the slowest prompt format) or a typical one (median), sent one at a time, with the A100 as a reference from an earlier setup.{% endevidence %}
+{% evidence_lab data="vllm-speed" %}Latency of a slow request (p95 of the slowest prompt format) or a typical one (median), sent one at a time, with the A100 as a reference from an earlier setup.{% endevidence_lab %}
 
 The A100 is still about three times faster, but C4 is fast enough for our target. 
 
@@ -97,7 +97,7 @@ The median latency is 13 to 14% lower with 2 concurrent requests, and 4.5 to 7.3
 
 So far, we have a faster and more cost-effective model. Is it still accurate? To check, I ran both builds on [JevBench](https://github.com/fstandhartinger/jevbench), a public benchmark with 231 questions for decision models. The total of right answers moved by only 2 on each machine, in opposite directions, and neither difference is statistically significant. With so few changes, though, a statistical test can't tell us much:
 
-{% answers data="vllm-accuracy" %}Each dot is a question, answered by both builds.{% endanswers %}
+{% answers_lab data="vllm-accuracy" %}Each dot is a question, answered by both builds.{% endanswers_lab %}
 
 ### Decision shifts
 
@@ -109,7 +109,7 @@ To check, I compared the answers to the same 231 questions, one by one. On C4, t
 
 In other words, choosing another machine changed more decisions than my optimization did. The widget below compares both with other changes, one at a time:
 
-{% evidence data="vllm-decisions" %}Each bar starts from the original build and changes one thing.{% endevidence %}
+{% evidence_lab data="vllm-decisions" %}Each bar starts from the original build and changes one thing.{% endevidence_lab %}
 
 Is it rounding or a bug? To tell them apart, I repeated the 23 most sensitive questions in FP32. If the optimization computed something different, the decisions would still change. None of them did, which points to rounding.
 

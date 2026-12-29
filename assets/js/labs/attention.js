@@ -1,11 +1,11 @@
 import { choice, controls, htmlElement, readout } from "./controls.js";
+import { quoted } from "./notation.js";
 
 const TOKENS = ["the", "tired", "dog", "sleeps"];
 const QUERIES = [[1, 0, 2, 0], [0, 1, 2, 0], [0, 3, 0, 1], [0, 0, 2, 1]];
 const KEYS = [[1, 0, 0, 0], [0, 2, 0, 1], [0, 1, 3, 0], [0, 0, 1, 3]];
 const VALUES = [[0, 0], [0, 2], [4, 0], [1, 3]];
 
-const quoted = (text) => `"${text}"`;
 const dot = (first, second) => first.reduce((total, value, index) => total + value * second[index], 0);
 
 function softmax(scores) {
@@ -74,10 +74,8 @@ const STEPS = {
   },
 };
 
-const state = { step: "scores", row: 3 };
-
-function buildRow(index, { matrix, tint, format }, largest, onSelect) {
-  const isSelected = index === state.row;
+function buildRow(index, { matrix, tint, format }, largest, onSelect, selectedRow) {
+  const isSelected = index === selectedRow;
   const button = htmlElement("button", { type: "button", textContent: TOKENS[index] });
   button.setAttribute("aria-pressed", isSelected);
   button.addEventListener("click", () => onSelect(index));
@@ -90,6 +88,7 @@ function buildRow(index, { matrix, tint, format }, largest, onSelect) {
 }
 
 function mount(figure) {
+  const state = { step: "scores", row: 3 };
   const head = htmlElement("thead");
   const body = htmlElement("tbody");
   const summary = readout();
@@ -101,7 +100,7 @@ function mount(figure) {
       htmlElement("td"),
       ...step.columns.map((name) => htmlElement("th", { scope: "col", textContent: name })),
     ]));
-    body.replaceChildren(...TOKENS.map((_, index) => buildRow(index, step, largest, selectRow)));
+    body.replaceChildren(...TOKENS.map((_, index) => buildRow(index, step, largest, selectRow, state.row)));
     summary.textContent = step.describe(state.row);
   };
 

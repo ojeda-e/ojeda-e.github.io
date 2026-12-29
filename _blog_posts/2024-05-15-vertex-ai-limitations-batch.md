@@ -46,7 +46,7 @@ What I can say is that a pipeline should be ready for it. After each job, compar
 
 To find out, I ran the same predictions 3 times on each machine, with 2,000 to 5,000 molecules and from 4 to 64 virtual CPUs:
 
-{% evidence data="vertex-batch" %}Average of 3 runs for each machine. The thin lines are the error bars. The values are read from the chart in my report and rounded to the minute.{% endevidence %}
+{% evidence_lab data="vertex-batch" %}Average of 3 runs for each machine. The thin lines are the error bars. The values are read from the chart in my report and rounded to the minute.{% endevidence_lab %}
 
 All of them took between 16 and 21 minutes. The smallest machine was a bit slower, but from 8 virtual CPUs up I didn't see a clear improvement. Machines with more memory and GPUs didn't make a clear difference either.
 

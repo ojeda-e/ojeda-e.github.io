@@ -1,5 +1,6 @@
 import { svgElement } from "../svg.js";
 import { choice, controls, legendKey } from "./controls.js";
+import { mountWithData } from "./data.js";
 
 const COLUMNS = 21;
 const SPACING = 13.4;
@@ -59,8 +60,7 @@ function drawMachine(machine, index, build) {
   ];
 }
 
-async function mount(figure) {
-  const data = await fetch(`/assets/data/${figure.dataset.source}.json`).then((response) => response.json());
+function mount(figure, data) {
   const machines = data.machines.map((machine) => ({ label: machine.label, answers: answersOf(machine) }));
   const width = machines.length * (GRID_WIDTH + GRID_GAP) - GRID_GAP;
   const rows = Math.max(...machines.map(({ answers }) => Math.ceil(answers.length / COLUMNS)));
@@ -79,4 +79,4 @@ async function mount(figure) {
   render(BUILDS[0].value);
 }
 
-document.querySelectorAll('[data-lab="answers"]').forEach(mount);
+mountWithData("answers", mount);

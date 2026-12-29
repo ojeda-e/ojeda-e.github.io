@@ -1,5 +1,6 @@
-import { svgElement } from "../svg.js";
+import { svgElement, svgText } from "../svg.js";
 import { choice, controls, legendKey } from "./controls.js";
+import { mountWithData } from "./data.js";
 
 const WIDTH = 600;
 const EDGE = 4;
@@ -12,8 +13,6 @@ const AXIS_HEIGHT = 54;
 const FULL_PANEL = { left: 220, right: 560 };
 const LEFT_PANEL = { left: 60, right: 302 };
 const RIGHT_PANEL = { left: 412, right: 522 };
-
-const text = (content, attributes) => svgElement("text", attributes, [content]);
 
 const barsHeight = ({ bars }) => bars.length * (BAR_HEIGHT + BAR_GAP) - BAR_GAP;
 
@@ -37,7 +36,7 @@ function drawBar({ value, text: shown, color, error = 0 }, y, height, scale) {
   return [
     svgElement("rect", { class: `data-${color}`, x: scale(0), y, width: scale(value) - scale(0), height }),
     ...(error ? [drawError(value, error, middle, scale)] : []),
-    text(shown, { class: "lab-value", x: scale(value + error) + 8, y: middle + 6 }),
+    svgText(shown, { class: "lab-value", x: scale(value + error) + 8, y: middle + 6 }),
   ];
 }
 
@@ -45,12 +44,12 @@ function drawAxes({ label, ticks, reference }, { left, right, scale, top, bottom
   const vertical = (value, className) =>
     svgElement("path", { class: className, d: `M${scale(value)} ${top}V${bottom}` });
   return [
-    text(label, { x: (left + right) / 2, y: bottom + 46, "text-anchor": "middle" }),
+    svgText(label, { x: (left + right) / 2, y: bottom + 46, "text-anchor": "middle" }),
     ...ticks.map((tick) => vertical(tick, tick === 0 ? "lab-axis" : "lab-gridline")),
-    ...ticks.map((tick) => text(tick.toLocaleString("en"), { x: scale(tick), y: bottom + 22, "text-anchor": tick === 0 ? "start" : "middle" })),
+    ...ticks.map((tick) => svgText(tick.toLocaleString("en"), { x: scale(tick), y: bottom + 22, "text-anchor": tick === 0 ? "start" : "middle" })),
     ...(reference ? [
       vertical(reference.value, "lab-reference"),
-      text(reference.label, { class: "lab-value", x: scale(reference.value), y: top - 7, "text-anchor": "middle" }),
+      svgText(reference.label, { class: "lab-value", x: scale(reference.value), y: top - 7, "text-anchor": "middle" }),
     ] : []),
   ];
 }
@@ -70,14 +69,13 @@ function drawChart(chart, { rows, values, cost }) {
     ...(cost ? drawAxes(cost, side) : []),
     ...rows.flatMap((row, index) => [
       ...row.bars.flatMap((bar, position) => drawBar(bar, barTop(index, position), BAR_HEIGHT, main.scale)),
-      text(row.label, { x: main.left - 8, y: barTop(index, 0) + barsHeight(row) / 2 + 6, "text-anchor": "end" }),
+      svgText(row.label, { x: main.left - 8, y: barTop(index, 0) + barsHeight(row) / 2 + 6, "text-anchor": "end" }),
       ...(cost ? drawBar(cost.bars[row.label], barTop(index, 0), barsHeight(row), side.scale) : []),
     ]),
   );
 }
 
-async function mount(figure) {
-  const { label: valuesLabel, ticks, reference, legend = [], views, cost } = await fetch(`/assets/data/${figure.dataset.source}.json`).then((response) => response.json());
+function mount(figure, { label: valuesLabel, ticks, reference, legend = [], views, cost }) {
   const largest = Math.max(...ticks, ...views.flatMap(({ rows }) => rows.flatMap(({ bars }) => bars.map(({ value }) => value))));
   const chart = svgElement("svg", { class: "lab-chart", role: "img" });
 
@@ -101,4 +99,4 @@ async function mount(figure) {
   render(views[0]);
 }
 
-document.querySelectorAll('[data-lab="evidence"]').forEach(mount);
+mountWithData("evidence", mount);

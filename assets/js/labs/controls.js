@@ -32,6 +32,7 @@ export function choice({ label, options, value, onChange }) {
     return button;
   });
   const group = htmlElement("div", { className: "lab-choice" }, buttons);
+  group.options = new Map(options.map((option, index) => [option.value, buttons[index]]));
   group.setAttribute("role", "group");
   group.setAttribute("aria-label", label);
   return group;

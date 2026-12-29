@@ -2,7 +2,7 @@
 title: About Me
 ---
 
-I'm an ML engineer and scientist based in Calgary, Canada. I'm currently working at [League](/blog/tags/League/), making agents safer, faster, and better for patients and healthcare providers.
+I'm an ML engineer and scientist based in Calgary, Canada. I'm currently working at [League](https://www.league.com), making agents safer, faster, and better for patients and healthcare providers.
 
 ## From physics to biophysics
 
@@ -10,9 +10,9 @@ I was born in Bogotá, Colombia, where I earned my B.Sc. in Physics from Univers
 
 ## Moving to industry
 
-In 2021, near the end of my Ph.D., I started working with code and data outside academia. With Google Summer of Code, I developed [MembraneCurvature](/blog/GSoC-journey-summary/), an MDAnalysis tool to calculate membrane curvature from molecular dynamics simulations. That same year, I joined [Cybera](/blog/tags/Cybera/) as a [data science fellow](/blog/cybera-fellowship/), where I built ETL pipelines and reinforcement learning models for the sports industry in Alberta.
+In 2021, near the end of my Ph.D., I started working with code and data outside academia. With Google Summer of Code, I developed [MembraneCurvature](https://github.com/MDAnalysis/membrane-curvature), an MDAnalysis tool to calculate membrane curvature from molecular dynamics simulations. That same year, I joined [Cybera](https://www.cybera.ca/) as a [data science fellow](/portfolio/data-science/cybera-fellowship/), where I built ETL pipelines and reinforcement learning models for the sports industry in Alberta.
 
-Right after finishing my Ph.D., I joined [Cyclica](/blog/tags/Cyclica/) as a computational scientist. There I built [training data pipelines with DVC](/blog/dvc-drug-discovery-pipelines/) for heterogeneous biological datasets and developed models to predict drug–target interactions. After Cyclica was acquired by [Recursion Pharmaceuticals](/blog/tags/Recursion/), I joined as an ML engineer, where I first contributed to the [screening of more than 36 billion compounds](/blog/36b-compound-screening/) from the Enamine library. I then built and deployed end-to-end pipelines to predict ADME properties, fine-tuning transformer-based models on in-house data with distributed training. I also automated model deployment for online and batch inference, and worked on infrastructure with Anyscale and Triton. Currently, I work as a research ML engineer at [League Labs](https://league.com/league-labs/), where I focus on translational research in AI safety, inference optimization, and automated prompt optimization.
+Right after finishing my Ph.D., I joined [Cyclica](https://web.archive.org/web/20230519170841/https://cyclicarx.com/) as a computational scientist. There I built [training data pipelines with DVC](/portfolio/ml-engineering/data-version-control.html) for heterogeneous biological datasets and developed models to predict drug–target interactions. After Cyclica was acquired by [Recursion Pharmaceuticals](https://www.recursion.com/), I joined as an ML engineer, where I first contributed to the [screening of more than 36 billion compounds](/portfolio/ml-engineering/36b-compound-virtual-screening.html) from the Enamine library. I then built and deployed end-to-end pipelines to predict ADME properties, fine-tuning transformer-based models on in-house data with distributed training. I also automated model deployment for online and batch inference, and worked on infrastructure with Anyscale and Triton. Currently, I work as a research ML engineer at [League Labs](https://league.com/league-labs/), where I focus on translational research in AI safety, inference optimization, and automated prompt optimization.
 
 ## Sharing what I learn
 

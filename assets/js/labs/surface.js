@@ -19,10 +19,18 @@ function mount(figure) {
   const truthPanel = captionedHeatmap("reference");
   const methodPanels = METHODS.map((method) => ({ ...method, ...captionedHeatmap(method.title) }));
   const scale = colorbar();
+  let cache = { seed: null, series: new Map() };
+
+  const seriesFor = (membrane, bins, offset) => {
+    if (cache.seed !== state.seed) cache = { seed: state.seed, series: new Map() };
+    const key = `${bins} ${offset}`;
+    if (!cache.series.has(key)) cache.series.set(key, evaluateSeries(membrane, bins, offset));
+    return cache.series.get(key);
+  };
 
   const render = () => {
     const { membrane, lipids } = referenceSurface(state);
-    const truth = evaluateSeries(membrane, TRUTH_BINS, CENTRE)[state.view];
+    const truth = seriesFor(membrane, TRUTH_BINS, CENTRE)[state.view];
     const view = VIEWS[state.view];
     const range = view.rangeOf(truth.flat());
     scale.show(view, range, axisLabel);
@@ -31,7 +39,7 @@ function mount(figure) {
     methodPanels.forEach(({ derive, offset, draw, describe }) => {
       const derived = derive(lipids, state.bins)[state.view];
       draw(derived, view.colormap, range);
-      describe(describeError(derived, evaluateSeries(membrane, state.bins, offset)[state.view]));
+      describe(describeError(derived, seriesFor(membrane, state.bins, offset)[state.view]));
     });
     if (state.hasProtein) [truthPanel, ...methodPanels].forEach(({ drawCircle }) => drawCircle(PROTEIN, BOX));
   };

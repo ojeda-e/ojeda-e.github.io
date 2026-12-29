@@ -32,7 +32,7 @@ That's what I did with the classifier. At first, it returned the predictions for
 
 With the filter in place, I measured the time of each request with and without a GPU, and these are the results for both models:
 
-{% evidence data="vertex-online" %}Average time of each request, measured from my laptop, with the fastest GPU for each model. The values are read from the charts in my report and rounded to the second.{% endevidence %}
+{% evidence_lab data="vertex-online" %}Average time of each request, measured from my laptop, with the fastest GPU for each model. The values are read from the charts in my report and rounded to the second.{% endevidence_lab %}
 
 On a machine with only CPUs, the classifier needed almost a minute for 1,000 molecules, right at the edge of the limit, and more than 1,200 didn't fit in 60 seconds. With a GPU, it was about five times faster, and even 1,200 molecules took less than 10 seconds. The timeout was no longer a problem, and we didn't have to change anything in the platform.
 

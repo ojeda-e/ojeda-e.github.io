@@ -1,22 +1,20 @@
 import { gaussian, seededRandom } from "../random.js";
-import { svgElement } from "../svg.js";
+import { svgElement, svgText } from "../svg.js";
 import { controls, readout, slider, toggle } from "./controls.js";
-import { label, plot } from "./plot.js";
+import { plot } from "./plot.js";
 
 const PAIRS = 60;
 const LARGEST_POWER = 9;
 const LIMIT = 12;
 const SMALLEST_GRADIENT = 0.01;
 
-const { chart, scaleX, scaleY, curve, right, bottom } = plot({
+const VIEW = {
   width: 600,
   height: 330,
   margin: { top: 44, right: 16, bottom: 72, left: 52 },
   x: [-LIMIT, LIMIT],
   y: [0, 1],
-});
-
-const state = { power: 2, isScaled: false };
+};
 
 const weightOf = (difference) => 1 / (1 + Math.exp(-difference));
 const gradientAt = (difference) => weightOf(difference) * (1 - weightOf(difference));
@@ -35,7 +33,7 @@ function scoreDifferences(dimension) {
       .reduce((total, term) => total + term, 0));
 }
 
-function drawBackground() {
+function drawBackground({ scaleX, scaleY, curve, right, bottom }) {
   const start = saturationStart();
   const top = scaleY(1);
   const area = (from, to) => svgElement("rect", { class: "lab-shade", x: scaleX(from), y: top, width: scaleX(to) - scaleX(from), height: bottom - top });
@@ -43,38 +41,40 @@ function drawBackground() {
     area(-LIMIT, -start),
     area(start, LIMIT),
     svgElement("path", { class: "lab-axis", d: `M${scaleX(-LIMIT)} ${top}V${bottom}H${right}` }),
-    ...[-10, -5, 0, 5, 10].map((tick) => label(String(tick), { x: scaleX(tick), y: bottom + 24, "text-anchor": "middle" })),
-    ...[0, 0.5, 1].map((tick) => label(String(tick), { x: scaleX(-LIMIT) - 8, y: scaleY(tick) + 5, "text-anchor": "end" })),
-    label("Score of token 1 minus score of token 2", { x: scaleX(0), y: bottom + 58, "text-anchor": "middle" }),
-    label("Attention weight of token 1", { x: scaleX(-LIMIT), y: top - 20 }),
+    ...[-10, -5, 0, 5, 10].map((tick) => svgText(String(tick), { x: scaleX(tick), y: bottom + 24, "text-anchor": "middle" })),
+    ...[0, 0.5, 1].map((tick) => svgText(String(tick), { x: scaleX(-LIMIT) - 8, y: scaleY(tick) + 5, "text-anchor": "end" })),
+    svgText("Score of token 1 minus score of token 2", { x: scaleX(0), y: bottom + 58, "text-anchor": "middle" }),
+    svgText("Attention weight of token 1", { x: scaleX(-LIMIT), y: top - 20 }),
     svgElement("path", { d: curve(weightOf), fill: "none", stroke: "var(--accent)", "stroke-width": 3 }),
   ];
 }
 
-function describe(dimension, saturated) {
+function describe(dimension, saturated, isScaled) {
   const share = Math.round((100 * saturated) / PAIRS);
-  const scaling = state.isScaled ? "with scaling" : "without scaling";
+  const scaling = isScaled ? "with scaling" : "without scaling";
   return `With ${dimension} ${dimension === 1 ? "dimension" : "dimensions"} and ${scaling}, ${share}% of the points are in the flat areas, where there is almost no gradient.`;
 }
 
 function mount(figure) {
+  const view = plot(VIEW);
+  const state = { power: 2, isScaled: false };
   const summary = readout();
 
   const render = () => {
     const dimension = 2 ** state.power;
     const divisor = state.isScaled ? Math.sqrt(dimension) : 1;
     const differences = scoreDifferences(dimension).map((difference) => difference / divisor);
-    chart.replaceChildren(
-      ...drawBackground(),
+    view.chart.replaceChildren(
+      ...drawBackground(view),
       ...differences.map((difference) => svgElement("circle", {
         class: isSaturated(difference) ? "lab-dot-changed" : "lab-dot",
-        cx: scaleX(clamp(difference)),
-        cy: scaleY(weightOf(difference)),
+        cx: view.scaleX(clamp(difference)),
+        cy: view.scaleY(weightOf(difference)),
         r: 6,
       })),
     );
-    summary.textContent = describe(dimension, differences.filter(isSaturated).length);
-    chart.setAttribute("aria-label", `Attention weight against the difference between two scores, an S-shaped curve. ${summary.textContent}`);
+    summary.textContent = describe(dimension, differences.filter(isSaturated).length, state.isScaled);
+    view.chart.setAttribute("aria-label", `Attention weight against the difference between two scores, an S-shaped curve. ${summary.textContent}`);
   };
 
   const update = (key) => (value) => {
@@ -87,7 +87,7 @@ function mount(figure) {
       slider({ label: "Length of the vectors (dₖ)", min: 0, max: LARGEST_POWER, value: state.power, format: (power) => String(2 ** power), onChange: update("power") }),
       toggle({ label: "Divide by √dₖ", value: state.isScaled, onChange: update("isScaled") }),
     ]),
-    chart,
+    view.chart,
     summary,
   );
   render();

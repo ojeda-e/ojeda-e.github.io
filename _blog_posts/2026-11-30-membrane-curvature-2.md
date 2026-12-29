@@ -164,13 +164,13 @@ For the real simulation, we used another of the test systems included in the pac
 
 As atoms of reference, we selected the phosphate beads of the upper leaflet and excluded cholesterol. These are the maps of mean curvature we obtained with each method. Choose a finer grid to see how they change:
 
-<figure><sidenote role="note" data-anchor="strongest-curvature" style="--note-top: 50%">See comprehensive results of curvature in ABCA1 in our <a href="https://doi.org/10.64898/2026.11.25.769279">preprint</a>.</sidenote>{% curvature_maps data="abca1-maps" %}
+<figure><sidenote role="note" data-anchor="strongest-curvature" style="--note-top: 50%">See comprehensive results of curvature in ABCA1 in our <a href="https://doi.org/10.64898/2026.11.25.769279">preprint</a>.</sidenote>{% curvature_maps_lab data="abca1-maps" %}
 <span data-grid="10">The binning map has undefined bins in the centre, where the protein is.</span>
 <span data-grid="15">With smaller bins, the undefined area around the protein is twice as large.</span>
 <span data-grid="20">Now there are bins without lipids across the whole membrane, and each of them makes its neighbours undefined too.</span>
 <span data-grid="25">There is almost nothing left of the binning map. The other two methods still have a value in every bin.</span>
 The strongest curvature in each map is a simple way to see how much it changes with the grid.
-{% endcurvature_maps %}</figure>
+{% endcurvature_maps_lab %}</figure>
 
 With a fine grid, the `binning` method leaves almost nothing of the map. The other two methods, `fourier` and `binning_nearest`, have a value in every bin, even in the area of the protein, where there are no lipids. There, `fourier` follows the fitted waves, and `binning_nearest` takes the height of the closest lipids. As a result, their maps are not the same. For the `fourier` method, the strongest curvature stays at 1.0 or 1.1 × 10<sup>−2</sup> Å<sup>−1</sup> from 10 to 25 bins. This is expected, because the surface is fitted to the atoms and not to the bins. The grid only determines where we evaluate the surface, not how we derive it.
 

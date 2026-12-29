@@ -2,6 +2,7 @@ import { axes } from "./axes.js";
 import { codeSteps } from "./code-steps.js";
 import { colorbar } from "./colorbar.js";
 import { action, choice, htmlElement, toggle } from "./controls.js";
+import { mountWithData } from "./data.js";
 import { createRenderer } from "./molecules.js";
 import { onRotate } from "./rotation.js";
 import { VIEWS, axisLabel } from "./views.js";
@@ -160,7 +161,7 @@ function legend(entries) {
   }));
 }
 
-async function mount(figure) {
+function mount(figure, snapshot) {
   const code = codeSteps(Object.values(STAGES).map((stage) => stage.code));
   figure.prepend(code.node);
 
@@ -176,7 +177,6 @@ async function mount(figure) {
   showCode(state.stage);
   code.node.hidden = true;
 
-  const snapshot = await fetch(`/assets/data/${figure.dataset.source}.json`).then((response) => response.json());
   const shapes = buildStages(renderer, snapshot);
 
   const orientation = axes();
@@ -243,4 +243,4 @@ async function mount(figure) {
   render();
 }
 
-document.querySelectorAll('[data-lab="selection"]').forEach(mount);
+mountWithData("selection", mount);

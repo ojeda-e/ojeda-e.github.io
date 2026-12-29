@@ -1,9 +1,9 @@
 import { choice, controls, htmlElement, readout } from "./controls.js";
+import { quoted } from "./notation.js";
 
 const INPUT = ["The", "model", "reads", "every", "word"];
 const OUTPUT = ["El", "modelo", "lee", "cada", "palabra"];
 
-const quoted = (text) => `"${text}"`;
 const isEarlierOrSame = (from, to) => to.index <= from.index;
 
 const ARCHITECTURES = {

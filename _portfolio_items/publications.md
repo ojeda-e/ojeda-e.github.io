@@ -1,5 +1,5 @@
 ---
-title: Talks, publications and others
+title: Publications, talks and others
 permalink: /portfolio/publications-and-others/
 layout: page
 hide: true
@@ -27,14 +27,14 @@ description: "Conference talks, panel discussions and scientific publications."
 - **Barreto-Ojeda, E.**, Corradi, V., Gu, R.-X., Tieleman, D.P. Coarse-grained molecular dynamics simulations reveal lipid access pathways in P-glycoprotein. J. Gen. Physiol. 150, 417–429 (2018). [doi.org/10.1085/jgp.201711907](https://rupress.org/jgp/article/150/3/417/43698/Coarse-grained-molecular-dynamics-simulations)
 
 ## Talks
-### 🎥 On youtube:
+
+### On youtube
 
 - Regulation and the Imperative for Reproducibility and Standardization in AI/ML. [DVC Panel Discussion (2024)](https://www.youtube.com/watch?v=eHf4hgZ2BGo)
 - Industrializing ML Workflows in Drug Discovery. [Toronto Machine Learning Summit - TMLS (2024)](https://www.youtube.com/watch?v=Te02lHSsxr4)
 - Applications in ML Drug Discovery pipelines. [PyData NYC, US (2022)](https://www.youtube.com/watch?v=FbIyKjOdiI8)
 
-
-### 🎙️ As invited speaker:
+### As invited speaker
 
 - When shape matters. Bogota, Colombia (2020)
 Electrodynamics I. Universidad Nacional de Colombia. Physics Department.

@@ -1,4 +1,5 @@
 import { action, choice, htmlElement, readout } from "./controls.js";
+import { mountWithData } from "./data.js";
 
 const SCREEN = { width: 80, height: 160 };
 const CELL = { width: 6, height: 8 };
@@ -129,8 +130,7 @@ function createStick() {
   return { screen, approve, deny, body: htmlElement("div", { className: "stick" }, [screen, approve, deny]) };
 }
 
-async function mount(figure) {
-  const { glyphs, pets } = await (await fetch(`/assets/data/${figure.dataset.source}.json`)).json();
+function mount(figure, { glyphs, pets }) {
   const { screen, approve, deny, body } = createStick();
   const context = screen.getContext("2d");
   const print = createPrinter(context, glyphs);
@@ -238,4 +238,4 @@ async function mount(figure) {
   else play();
 }
 
-document.querySelectorAll('[data-lab="buddy"]').forEach(mount);
+mountWithData("buddy", mount);

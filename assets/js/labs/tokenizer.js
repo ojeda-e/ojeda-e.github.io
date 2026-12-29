@@ -1,8 +1,8 @@
 import { action, controls, htmlElement, readout } from "./controls.js";
+import { quoted } from "./notation.js";
 
 const WORDS = ["warm", "warmer", "warmest"];
 
-const quoted = (text) => `"${text}"`;
 const joined = ([first, second]) => first + second;
 
 function countPairs(words) {

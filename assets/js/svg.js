@@ -6,3 +6,5 @@ export function svgElement(name, attributes, children = []) {
   node.append(...children);
   return node;
 }
+
+export const svgText = (content, attributes) => svgElement("text", attributes, [content]);

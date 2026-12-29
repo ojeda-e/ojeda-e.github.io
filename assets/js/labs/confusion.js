@@ -1,7 +1,7 @@
 import { choice, controls, htmlElement, readout } from "./controls.js";
 
 const MODELS = {
-  forest: { label: "Logistic regression", counts: { tn: 146, fp: 27, fn: 25, tp: 2 }, rocAuc: 0.5667, prAuc: 0.1508 },
+  logistic: { label: "Logistic regression", counts: { tn: 146, fp: 27, fn: 25, tp: 2 }, rocAuc: 0.5667, prAuc: 0.1508 },
   network: { label: "Neural network", counts: { tn: 173, fp: 0, fn: 27, tp: 0 }, rocAuc: 0.5778, prAuc: 0.1661 },
   lazy: { label: "Always inactive", counts: { tn: 173, fp: 0, fn: 27, tp: 0 }, rocAuc: null, prAuc: null },
 };
@@ -47,7 +47,7 @@ function buildMatrix() {
 }
 
 function buildScores() {
-  const tiles = scoresOf(MODELS.forest).map(({ label }) => ({
+  const tiles = scoresOf(Object.values(MODELS)[0]).map(({ label }) => ({
     label,
     value: htmlElement("strong", { className: "lab-tile" }),
   }));
@@ -72,7 +72,7 @@ function mount(figure) {
   const { table, cells } = buildMatrix();
   const { node, tiles } = buildScores();
   const summary = readout();
-  let current = "forest";
+  let current = "logistic";
 
   const render = () => {
     const model = MODELS[current];

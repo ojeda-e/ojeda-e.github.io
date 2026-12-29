@@ -99,25 +99,21 @@ head = '<script type="module" src="/assets/js/labs/padding.js"></script>'
 template = '<figure class="lab" data-lab="filter"><figcaption>{body}</figcaption></figure>'
 head = '<script type="module" src="/assets/js/labs/filter.js"></script>'
 
-[widgets.evidence]
+[widgets.evidence_lab]
 template = '<figure class="lab" data-lab="evidence" data-source="{data}"><figcaption>{body}</figcaption></figure>'
 head = '<script type="module" src="/assets/js/labs/evidence.js"></script>'
 
-[widgets.answers]
+[widgets.answers_lab]
 template = '<figure class="lab" data-lab="answers" data-source="{data}"><figcaption>{body}</figcaption></figure>'
 head = '<script type="module" src="/assets/js/labs/answers.js"></script>'
 
-[widgets.curvature_maps]
+[widgets.curvature_maps_lab]
 template = '<figure class="lab" data-lab="maps" data-source="{data}"><figcaption>{body}</figcaption></figure>'
 head = '<script type="module" src="/assets/js/labs/maps.js"></script>'
 
 [widgets.buddy_lab]
 template = '<figure class="lab" data-lab="buddy" data-source="{data}"><figcaption>{body}</figcaption></figure>'
 head = '<script type="module" src="/assets/js/labs/buddy.js"></script>'
-
-[widgets.rounding_lab]
-template = '<figure class="lab" data-lab="rounding"><figcaption>{body}</figcaption></figure>'
-head = '<script type="module" src="/assets/js/labs/rounding.js"></script>'
 
 [widgets.amdahl_lab]
 template = '<figure class="lab" data-lab="amdahl"><figcaption>{body}</figcaption></figure>'

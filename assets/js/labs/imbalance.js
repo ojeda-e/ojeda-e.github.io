@@ -10,8 +10,6 @@ const RADIUS = 4.6;
 const MARGIN = 10;
 const DATASET_ACTIVE = 136;
 
-const state = { active: DATASET_ACTIVE };
-
 const share = (count) => `${Number(((100 * count) / TOTAL).toFixed(1))}%`;
 
 function shuffledPositions() {
@@ -38,24 +36,25 @@ function buildGrid() {
   return { chart, dots };
 }
 
-function describe() {
-  const inactive = TOTAL - state.active;
-  return `A model that answers "inactive" every time is right ${inactive} times out of 1,000, which is ${share(inactive)} accuracy. It finds none of the ${state.active} active compounds.`;
+function describe(active) {
+  const inactive = TOTAL - active;
+  return `A model that answers "inactive" every time is right ${inactive} times out of 1,000, which is ${share(inactive)} accuracy. It finds none of the ${active} active compounds.`;
 }
 
 function mount(figure) {
+  let active = DATASET_ACTIVE;
   const { chart, dots } = buildGrid();
   const order = shuffledPositions();
   const summary = readout();
 
   const render = () => {
     const isActive = new Array(TOTAL).fill(false);
-    order.slice(0, state.active).forEach((position) => {
+    order.slice(0, active).forEach((position) => {
       isActive[position] = true;
     });
     dots.forEach((dot, index) => dot.setAttribute("class", isActive[index] ? "lab-dot-active" : "lab-dot-inactive"));
-    summary.textContent = describe();
-    chart.setAttribute("aria-label", `A thousand compounds, of which ${state.active} are active. ${summary.textContent}`);
+    summary.textContent = describe(active);
+    chart.setAttribute("aria-label", `A thousand compounds, of which ${active} are active. ${summary.textContent}`);
   };
 
   figure.prepend(
@@ -65,10 +64,10 @@ function mount(figure) {
         min: 10,
         max: 500,
         step: 1,
-        value: state.active,
+        value: active,
         format: (value) => `${value} (${share(value)})`,
         onChange: (value) => {
-          state.active = value;
+          active = value;
           render();
         },
       }),

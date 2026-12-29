@@ -3,7 +3,7 @@ Historias para compartir
 - [Inicio](/index.es.md)
 - [Blog](view:blog_index)
 - [Portafolio](/portfolio/index.es.md)
-- [Reciente](/_portfolio_items/publications.md)
+- [Publicaciones](/_portfolio_items/publications.md)
 - [Sobre mí](/index.es.md#sobre-mí)
 
 ¡Conectemos!

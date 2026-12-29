@@ -1,7 +1,5 @@
 import { svgElement } from "../svg.js";
 
-export const label = (text, attributes) => svgElement("text", attributes, [text]);
-
 export function plot({ width, height, margin, x, y }) {
   const right = width - margin.right;
   const bottom = height - margin.bottom;

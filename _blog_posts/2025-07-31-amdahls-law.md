@@ -154,4 +154,4 @@ One project is already exploring this: [SPy](https://github.com/spylang/spy), fr
 
 In the meantime, we are back to Amdahl's law. Rewriting the hot part will take us as far as the rest of the program allows.
 
-<note>Mia: close with your own reason why that's okay (sort of), as the title promises. For example, a project where Python was fast enough, or one where it wasn't.</note>
+And honestly, that's okay. Sort of. Look at the tooling around AI and large language models. Python is everywhere in that ecosystem, and almost none of the actual math runs in Python. It runs underneath, in CUDA kernels and C++ libraries. When the Python layer itself becomes the bottleneck, in high-throughput inference or in a custom data loader, Amdahl's law sets the ceiling. Past that, the only way forward is a rewrite in C++, Rust or CUDA. Still, without Python on top holding all of it together, most of those projects wouldn't have moved fast enough to exist in the first place.

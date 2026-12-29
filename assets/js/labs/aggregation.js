@@ -34,9 +34,7 @@ const WIDTH = 420;
 const HEIGHT = 150;
 const BASE = HEIGHT - 26;
 
-const state = { aggregation: "sum" };
-
-const chosen = () => AGGREGATIONS.find(({ value }) => value === state.aggregation);
+const chosen = (name) => AGGREGATIONS.find(({ value }) => value === name);
 const format = (value) => (Number.isInteger(value) ? String(value) : value.toFixed(1));
 
 function buildTable() {
@@ -60,11 +58,12 @@ function drawBar(chart, value) {
 }
 
 function mount(figure) {
+  let aggregation = "sum";
   const chart = svgElement("svg", { class: "lab-chart", viewBox: `0 0 ${WIDTH} ${HEIGHT}`, role: "img" });
   const summary = readout();
 
   const render = () => {
-    const { label, apply } = chosen();
+    const { label, apply } = chosen(aggregation);
     const value = apply(WEIGHTS);
     drawBar(chart, value);
     summary.textContent = `${label} of the weight column gives ${format(value)}. There is no option for "no aggregation", which is why a chart of raw values needs the trick of a calculated field, Weight + 0.`;
@@ -76,9 +75,9 @@ function mount(figure) {
       choice({
         label: "Aggregation",
         options: AGGREGATIONS.map(({ label, value }) => ({ label, value })),
-        value: state.aggregation,
+        value: aggregation,
         onChange: (value) => {
-          state.aggregation = value;
+          aggregation = value;
           render();
         },
       }),

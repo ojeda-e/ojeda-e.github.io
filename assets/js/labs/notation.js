@@ -4,6 +4,8 @@ const EXPONENT = /\^(−?\d+)/;
 
 export const withTrueMinus = (text) => text.replace("-", "−");
 
+export const quoted = (text) => `"${text}"`;
+
 export function withExponents(text) {
   return text.split(EXPONENT).map((part, index) => (index % 2 ? htmlElement("sup", { textContent: part }) : part));
 }

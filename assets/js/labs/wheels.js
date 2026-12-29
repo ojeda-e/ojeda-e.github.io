@@ -17,8 +17,6 @@ const ROWS = {
 };
 const LIMITED_ROWS = ["build", "python"];
 
-const state = { version: "2.6.0", system: "linux", manager: "pip", python: "cp311", build: "cu124" };
-
 const supportsPython = ({ version, system, python }) => python !== "cp313" || version !== "2.5.1" || system === "linux";
 const supportsBuild = ({ version, system, build }) => build in MEGABYTES[version][system];
 const SUPPORTS = { build: supportsBuild, python: supportsPython };
@@ -42,15 +40,20 @@ function describe(selection) {
 }
 
 function mount(figure) {
+  const state = { version: "2.6.0", system: "linux", manager: "pip", python: "cp311", build: "cu124" };
   const code = htmlElement("code");
   const summary = readout();
   const buttons = {};
 
+  const press = (row, value) => {
+    state[row] = value;
+    buttons[row].forEach((button, option) => button.setAttribute("aria-pressed", option === value));
+  };
+
   const keepAvailable = (row) => {
-    const options = Object.keys(ROWS[row].options);
-    const available = options.filter((option) => SUPPORTS[row]({ ...state, [row]: option }));
-    options.forEach((option) => { buttons[row][option].disabled = !available.includes(option); });
-    if (!available.includes(state[row])) buttons[row][available.at(-1)].click();
+    const available = [...buttons[row].keys()].filter((option) => SUPPORTS[row]({ ...state, [row]: option }));
+    buttons[row].forEach((button, option) => { button.disabled = !available.includes(option); });
+    if (!available.includes(state[row])) press(row, available.at(-1));
   };
 
   const render = () => {
@@ -69,7 +72,7 @@ function mount(figure) {
         render();
       },
     });
-    buttons[row] = Object.fromEntries(Object.keys(options).map((option, index) => [option, group.children[index]]));
+    buttons[row] = group.options;
     return htmlElement("div", { className: "lab-picker" }, [htmlElement("span", { textContent: label }), group]);
   });
 
