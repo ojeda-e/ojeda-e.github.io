@@ -24,6 +24,9 @@ public-announcement = { type = "string" }
 subtitle = { type = "string" }
 youtube = { type = "string" }
 
+[schema.fields]
+reading_time = 'to_json((word_count(content) + 199 - (word_count(content) + 199) % 200) % 199) + " min read"'
+
 [files]
 exclude = [
   "**/node_modules",
