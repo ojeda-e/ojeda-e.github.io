@@ -3,7 +3,7 @@ title: Le Miroir
 subtitle: by Mia Ojeda
 ---
 
-<p class="intro">Notes on machine learning, AI, and the things I build.</p>
+<p class="intro">Notes on ML, AI, and the things I build.</p>
 
 ## Blog
 
