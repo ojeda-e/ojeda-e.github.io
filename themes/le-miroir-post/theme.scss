@@ -1,0 +1,451 @@
+@import "../le-miroir/palette";
+@import "../le-miroir/sidenotes";
+
+$compact: 48rem;
+$wide: 80rem;
+$notes-fit: 64rem;
+$katex-scale: 1.21;
+$code-top: 3.85rem;
+$code-line-height: 1.28rem;
+$plum: #a866ab;
+$stick: #e8641b;
+$stick-light: #f58a4b;
+$stick-dark: #8f3606;
+
+$data-colors: (
+	"grey": #8a918d,
+	"sage": #4f8f7c,
+	"blue": #4a7fb5,
+	"ochre": #a3761f,
+	"plum": $plum,
+);
+
+@import "lab";
+
+body:has(.post) {
+	--weight-head: 600;
+	--measure: calc(var(--post-text) + var(--post-gap) + var(--outline-width));
+	--post-text: 35rem;
+	--post-gap: clamp(1.5rem, 3vw, 3rem);
+	--outline-width: 12.5rem;
+	--section-gap: 3rem;
+	--start-gap: var(--post-gap);
+	--content-start: max(
+		var(--rail-width) + var(--start-gap),
+		(100vw + var(--rail-width) - var(--measure)) / 2
+	);
+	--content-end: 1.5rem;
+}
+
+.post {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) var(--outline-width);
+	column-gap: var(--post-gap);
+
+	> * {
+		grid-column: 1;
+		min-width: 0;
+	}
+
+	.doc-outline {
+		position: sticky;
+		grid-row: 1 / span 3;
+		grid-column: 2;
+		align-self: start;
+		margin-top: 1.5rem;
+	}
+
+	.doc-body {
+		font-size: 1.05rem;
+
+		> p:first-of-type {
+			font-size: 1.1rem;
+			line-height: 1.5;
+		}
+
+		> p:first-child + hr {
+			margin-top: 1.25rem;
+		}
+
+		sup {
+			font-size: 0.65em;
+			line-height: 0;
+		}
+
+		span:has(> .katex) {
+			font-size: calc(1em / #{$katex-scale});
+		}
+
+		th,
+		td {
+			overflow-wrap: normal;
+		}
+
+		h2 {
+			float: none;
+			width: auto;
+			margin: 0 0 0.75rem;
+			font-size: 1.4rem;
+			text-align: left;
+		}
+
+		h3 {
+			font-size: 1.2rem;
+		}
+
+		.anchor {
+			padding-inline: 0.35em;
+			color: var(--fg-muted);
+			font-weight: 400;
+			text-decoration: none;
+
+			&::before {
+				content: "#";
+			}
+
+			&:hover {
+				color: var(--accent);
+			}
+		}
+
+		@media (hover: hover) {
+			:not(:hover) > .anchor:not(:focus-visible) {
+				opacity: 0;
+			}
+		}
+	}
+
+	.callout {
+		margin: 1.5rem 0;
+		padding: 1rem 1.25rem;
+		border-left: 3px solid var(--accent);
+		border-radius: var(--radius);
+		background: var(--bg-sunken);
+		text-align: center;
+
+		> p {
+			margin: 0;
+		}
+	}
+
+	.note-anchor {
+		white-space: nowrap;
+	}
+
+	.note-marker {
+		display: none;
+	}
+
+	.beside-note {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.75rem var(--note-gap);
+		margin: 1rem 0;
+
+		> p {
+			flex: 2 1 20rem;
+			margin: 0;
+		}
+
+		> sidenote {
+			flex: 1 1 var(--note-width);
+			margin: 0;
+		}
+	}
+}
+
+@mixin single-column-post {
+	.post > * {
+		grid-column: 1 / -1;
+		justify-self: center;
+		width: min(100%, var(--post-text));
+	}
+}
+
+[data-toc-toggled],
+body:not(:has(.doc-outline)) {
+	@include single-column-post;
+}
+
+.post-head {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 1rem 1.5rem;
+	margin-top: 1.5rem;
+	margin-bottom: 2.5rem;
+	border-bottom: 1px solid var(--fg);
+	font-size: 0.85rem;
+
+	&:has(~ .doc-body > p:first-child + hr) {
+		margin-bottom: 1.25rem;
+	}
+
+	p {
+		margin: 0;
+	}
+}
+
+.post-tags {
+	display: flex;
+	align-self: flex-start;
+	flex-wrap: wrap;
+	gap: 0.4rem 0.75rem;
+	font-size: 0.92rem;
+
+	a[data-kind="tag"] {
+		margin: 0;
+	}
+}
+
+.post-date {
+	display: flex;
+	flex-direction: column;
+	margin-left: auto;
+	text-align: right;
+}
+
+.post-title {
+	width: 100%;
+	margin: 0;
+	padding-bottom: 1.4rem;
+	font-family: var(--font-head);
+	font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+	line-height: 1.1;
+	text-wrap: balance;
+}
+
+:root:not([data-toc-toggled]) .post .doc-outline,
+body:has(.post .doc-outline) .toc-toggle {
+	display: block;
+}
+
+@media (max-width: $compact) {
+	.post {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.post .doc-outline {
+		position: static;
+		grid-area: auto;
+		width: auto;
+		max-height: none;
+		margin: 0 0 2.5rem;
+	}
+
+	:root:not([data-toc-toggled]) .post .doc-outline {
+		display: none;
+	}
+
+	[data-toc-toggled] .post .doc-outline {
+		display: block;
+	}
+
+	@media (scripting: enabled) {
+		.post .stack-table {
+			:is(table, tbody, tr) {
+				display: block;
+			}
+
+			thead {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+
+			tr {
+				padding: 0.75rem 0;
+				border-bottom: 1px solid var(--line);
+			}
+
+			td {
+				display: grid;
+				grid-template-columns: 7rem minmax(0, 1fr);
+				gap: 0.75rem;
+				padding: 0.15rem 0;
+				border: 0;
+				text-align: left;
+
+				&::before {
+					content: attr(data-label);
+					color: var(--fg-muted);
+					font-size: 0.85rem;
+				}
+
+				&:first-child {
+					display: block;
+					padding-bottom: 0.35rem;
+
+					&::before {
+						content: none;
+					}
+				}
+			}
+		}
+	}
+}
+
+@media (max-width: $notes-fit - 0.01rem) and (scripting: enabled) {
+	.post :is(figure, details):has(> .note-marker:not(.is-anchored)) {
+		position: relative;
+	}
+
+	.post details:has(> .note-marker:not(.is-anchored)) pre {
+		padding-left: 2rem;
+	}
+
+	.post figure:has(> .note-marker:not(.is-anchored)):not(:has(> .lab)) {
+		padding-left: 1.75rem;
+	}
+
+	.post figure:has(> .note-marker:not(.is-anchored)) > .lab {
+		padding-left: 2.5rem;
+	}
+
+	.post :is(.note-marker, .note-anchor) + sidenote {
+		display: none;
+	}
+
+	.post .note-marker {
+		display: inline-grid;
+	}
+
+	.post :is(figure, details) > .note-marker {
+		position: absolute;
+		z-index: 1;
+		top: var(--marker-y);
+		left: calc(var(--marker-x) + 0.5rem);
+		margin: 0;
+		translate: 0 -50%;
+	}
+
+	.post figure:not(:has(> .lab)) > .note-marker {
+		left: calc(var(--marker-x) - 1.6rem);
+	}
+}
+
+@media (scripting: enabled) {
+	.post .note-marker {
+		place-items: center;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-left: 0.25rem;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: var(--accent);
+		color: var(--bg);
+		font: 600 0.8rem/1 var(--font-ui);
+		vertical-align: 0.1em;
+		cursor: pointer;
+
+		&::before {
+			content: "i";
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--fg);
+			outline-offset: 2px;
+		}
+	}
+
+	.post figure:has(> .note-marker.is-anchored) {
+		position: relative;
+	}
+
+	.post .note-marker.is-anchored {
+		display: inline-grid;
+		position: absolute;
+		z-index: 1;
+		top: var(--marker-y);
+		left: calc(var(--marker-x) + 0.4rem);
+		margin: 0;
+		translate: 0 -50%;
+
+		+ sidenote {
+			display: none;
+		}
+	}
+}
+
+.sidenote-card {
+	inset: var(--card-top, auto) auto auto var(--card-left, 0.5rem);
+	box-sizing: border-box;
+	width: fit-content;
+	max-width: min(32rem, 100vw - 1rem);
+	max-height: 60vh;
+	margin: 0;
+	padding: 1rem 2.75rem 1rem 1.25rem;
+	overflow: auto;
+	border: 1px solid var(--line-strong);
+	border-left: 3px solid var(--accent);
+	border-radius: var(--radius);
+	background: var(--bg);
+	color: var(--fg);
+	box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.25);
+	font-size: 0.95rem;
+	line-height: 1.5;
+
+	&::backdrop {
+		background: rgb(0 0 0 / 0.2);
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+}
+
+.sidenote-close {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--fg-muted);
+	font: 1.4rem/1 var(--font-ui);
+	cursor: pointer;
+
+	&::before {
+		content: "\00d7";
+	}
+
+	&:hover,
+	&:focus-visible {
+		color: var(--fg);
+	}
+}
+
+@media (min-width: $compact) and (max-width: $wide - 0.01rem) {
+	:root body:has(.post :is(figure, details, p) > sidenote) {
+		@include single-column-post;
+
+		.post .doc-outline,
+		.toc-toggle {
+			display: none;
+		}
+	}
+}
+
+@media (min-width: $notes-fit) {
+	body:has(.post :is(figure, details, p) > sidenote) {
+		--start-gap: calc(var(--note-width) + 2 * var(--note-gap));
+	}
+
+	.post {
+		@include notes-in-margin;
+	}
+
+	.post details > sidenote[style] {
+		top: calc(#{$code-top} + (var(--code-line) - 0.5) * #{$code-line-height});
+	}
+}

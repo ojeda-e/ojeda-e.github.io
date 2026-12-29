@@ -1,5 +1,6 @@
 import { colorbar } from "./colorbar.js";
 import { choice, controls, htmlElement } from "./controls.js";
+import { mountWithData } from "./data.js";
 import { describeUndefined, heatmap, symmetricRange } from "./heatmap.js";
 import { notationFor } from "./notation.js";
 import { statistic, statisticsTable, undefinedShare } from "./statistics.js";
@@ -9,11 +10,10 @@ const CLIPPED_MEAN = { ...VIEWS.mean, isClipped: true };
 
 function strongestCurvature(range) {
   const { unit, digits, factor } = notationFor(CLIPPED_MEAN, range);
-  return statistic(`Strongest curvature (${unit})`, (grid) => (factor * Math.max(...grid.flat().map(Math.abs))).toFixed(digits));
+  return statistic(`Strongest curvature (${unit})`, (grid) => (factor * Math.max(...grid.flat().map(Math.abs))).toFixed(digits), "strongest-curvature");
 }
 
-async function mount(figure) {
-  const { limit, methods, grids } = await fetch(`/assets/data/${figure.dataset.source}.json`).then((response) => response.json());
+function mount(figure, { limit, methods, grids }) {
   const panels = methods.map((method) => ({ method, ...heatmap(method) }));
   const range = symmetricRange(limit);
   const statistics = statisticsTable(methods.length, [
@@ -54,4 +54,4 @@ async function mount(figure) {
   render(sizes[0]);
 }
 
-document.querySelectorAll('[data-lab="maps"]').forEach(mount);
+mountWithData("maps", mount);

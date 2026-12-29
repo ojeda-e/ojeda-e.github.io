@@ -29,3 +29,11 @@ codekit-config.json
 .sass-cache
 _asset_bundler_cache
 _site
+_cache/
+_site-grackle/
+.vscode/
+.cursor/
+AGENTS.md
+CLAUDE.md
+.claude/
+.cursorrules

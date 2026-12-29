@@ -1,0 +1,74 @@
+$note-hosts: "figure, details, p, li";
+$list-indent: 2.5rem;
+
+@mixin notes-below-text {
+	figure:has(> img ~ sidenote) {
+		display: grid;
+
+		> sidenote {
+			order: 1;
+		}
+	}
+
+	:is(#{$note-hosts}, :where(.beside-note)) > sidenote {
+		float: none;
+		width: auto;
+		margin: 0.75rem 0 0;
+		padding-left: 1rem;
+		border-left: 2px solid var(--accent);
+		color: color-mix(in srgb, var(--fg) 35%, var(--fg-muted));
+
+		~ sidenote[style] {
+			margin-top: 0;
+		}
+	}
+
+	li > sidenote {
+		margin-bottom: 0.5rem;
+	}
+}
+
+@mixin notes-in-margin {
+	:is(#{$note-hosts}):has(> sidenote) {
+		position: relative;
+	}
+
+	figure:has(> img ~ sidenote) {
+		grid-template-rows: repeat(3, 1fr);
+
+		> img {
+			grid-row: 1 / -1;
+		}
+	}
+
+	:is(#{$note-hosts}) > sidenote {
+		position: absolute;
+		align-self: center;
+		right: calc(100% + var(--note-gap));
+		width: var(--note-width);
+		margin: 0;
+		padding: 0;
+		border: 0;
+		text-align: right;
+
+		&[style] {
+			top: var(--note-top);
+			translate: 0 -50%;
+		}
+
+		@for $row from 1 through 3 {
+			&:nth-of-type(#{$row}) {
+				grid-row: #{$row} / span 1;
+			}
+		}
+
+		&:only-of-type {
+			grid-row: 1 / -1;
+		}
+	}
+
+	li > sidenote {
+		top: 0.35rem;
+		margin-right: $list-indent;
+	}
+}

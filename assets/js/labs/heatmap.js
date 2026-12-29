@@ -1,4 +1,4 @@
-import { htmlElement } from "./controls.js";
+import { anchored, htmlElement } from "./controls.js";
 
 const CANVAS_SIZE = 480;
 const EMPTY = "#9a9a9a";
@@ -23,7 +23,7 @@ export function undefinedLegend(label = "undefined") {
 
 export const symmetricRange = (limit) => [-limit, limit];
 
-const mapTitle = (title) => htmlElement("strong", { className: "lab-map-title", textContent: title.replaceAll("_", "_\u200b") });
+const mapTitle = (title) => anchored(htmlElement("strong", { className: "lab-map-title", textContent: title.replaceAll("_", "_\u200b") }), title);
 
 function mapCanvas(label) {
   const canvas = htmlElement("canvas", { width: CANVAS_SIZE, height: CANVAS_SIZE });
